@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-24T19:20:00Z",
+  "source": "popeye-d-sailor.github.io",
+  "global_advisory": null,
+  "providers": {
+    "nordvpn": {
+      "status": "active",
+      "notice_title": "",
+      "notice_message": "",
+      "notice_url": "",
+      "tag": "Recommended • Regional City Pools",
+      "servers": "6,000+ servers • 110+ countries",
+      "pools": "🟢 Regional City DNS Pools (*.wg.nordhold.net)",
+      "tokenFetch": "🟢 Automated Key Fetch via Token OR 44-char Key",
+      "supports_tokens": true,
+      "supports_pools": true,
+      "protocols": ["wireguard", "openvpn"],
+      "protocol_label": "🟢 WireGuard® (NordLynx™) + 🛡️ OpenVPN® (UDP & TCP :443)",
+      "protocol_notices": {},
+      "gate_modes": ["pool", "server", "manual", "dedicated", "custom"],
+      "gate_notices": {},
+      "groups": [
+        ["standard", "Standard (Fastest)"],
+        ["p2p", "P2P Optimized"],
+        ["double_vpn", "Double VPN (Multi-Hop)"],
+        ["onion", "Onion Over VPN"],
+        ["dedicated", "Dedicated IP"]
+      ],
+      "group_notices": {},
+      "groups_summary": "Standard, P2P, Double VPN, Onion Over VPN, Dedicated IP",
+      "portForward": "⚪ Outbound only (Use Inbound Server for LAN)",
+      "bestFor": "Sub-second regional pool failover, streaming & low latency",
+      "dealUrl": "https://popeye-d-sailor.github.io/go/nordvpn"
+    },
+    "surfshark": {
+      "status": "active",
+      "notice_title": "",
+      "notice_message": "",
+      "notice_url": "",
+      "tag": "Unlimited Devices • 10Gbps RAM Servers",
+      "servers": "3,200+ servers • 100+ countries",
+      "pools": "🟢 Regional Cluster Pools + Fastest Server",
+      "tokenFetch": "🔑 44-char WireGuard® Private Key (from Web Portal) + OpenVPN® Service Creds",
+      "supports_tokens": false,
+      "supports_pools": true,
+      "protocols": ["wireguard", "openvpn"],
+      "protocol_label": "🟢 WireGuard® UDP + 🛡️ OpenVPN® (UDP & TCP :443)",
+      "protocol_notices": {},
+      "gate_modes": ["pool", "server", "manual", "custom"],
+      "gate_notices": {},
+      "groups": [
+        ["standard", "Standard (Fastest)"],
+        ["static", "Static IP"],
+        ["double_vpn", "MultiHop (Double VPN)"]
+      ],
+      "group_notices": {},
+      "groups_summary": "Standard, Static IP, MultiHop (Double VPN)",
+      "portForward": "⚪ Outbound only",
+      "bestFor": "Unlimited simultaneous devices & high-bandwidth households",
+      "dealUrl": "https://popeye-d-sailor.github.io/go/surfshark"
+    },
+    "protonvpn": {
+      "status": "active",
+      "notice_title": "",
+      "notice_message": "",
+      "notice_url": "",
+      "tag": "Swiss Privacy • NAT-PMP Port Forwarding",
+      "servers": "8,000+ servers • 110+ countries",
+      "pools": "⚡ Fastest Server Auto-Benchmark",
+      "tokenFetch": "🔑 44-char WireGuard® Private Key (Router Config) + OpenVPN® Service Creds",
+      "supports_tokens": false,
+      "supports_pools": false,
+      "protocols": ["wireguard", "openvpn"],
+      "protocol_label": "🟢 WireGuard® UDP + 🛡️ OpenVPN® (UDP & TCP :443)",
+      "protocol_notices": {},
+      "gate_modes": ["server", "manual", "custom"],
+      "gate_notices": {},
+      "groups": [
+        ["standard", "Standard (Fastest)"],
+        ["p2p", "P2P / Port-Forwarding"],
+        ["double_vpn", "Secure Core (Multi-Hop)"]
+      ],
+      "group_notices": {},
+      "groups_summary": "Standard, P2P / Port-Forwarding, Secure Core",
+      "portForward": "🟢 Automated NAT-PMP Inbound Port Lease",
+      "bestFor": "Swiss jurisdiction, P2P / game console Open-NAT port forwarding",
+      "dealUrl": "https://popeye-d-sailor.github.io/go/protonvpn"
+    },
+    "mullvad": {
+      "status": "active",
+      "notice_title": "",
+      "notice_message": "",
+      "notice_url": "",
+      "tag": "Anonymous 16-Digit Account • WireGuard® Only",
+      "servers": "650+ servers • 40+ countries",
+      "pools": "⚡ Fastest Server Auto-Benchmark",
+      "tokenFetch": "🟢 Automated Key Fetch via 16-Digit Account Token OR 44-char Key",
+      "supports_tokens": true,
+      "supports_pools": false,
+      "protocols": ["wireguard"],
+      "protocol_label": "⚡ WireGuard® Only (⚪ No OpenVPN® — retired by Mullvad®)",
+      "protocol_notices": {
+        "openvpn": {
+          "status": "unavailable",
+          "reason": "Mullvad® VPN officially retired support for the OpenVPN® protocol across its network and operates exclusively on the WireGuard® protocol.",
+          "url": "https://mullvad.net/en/blog/removing-openvpn-15th-january-2026"
+        }
+      },
+      "gate_modes": ["server", "manual", "custom"],
+      "gate_notices": {},
+      "groups": [
+        ["standard", "Standard High-Privacy Relays"],
+        ["double_vpn", "MultiHop (Bridge)"]
+      ],
+      "group_notices": {},
+      "groups_summary": "Standard High-Privacy Relays, MultiHop (Bridge)",
+      "portForward": "⚪ Outbound only",
+      "bestFor": "Flat-rate anonymous accounts with zero personal data or email",
+      "dealUrl": "https://popeye-d-sailor.github.io/go/mullvad"
+    },
+    "pia": {
+      "status": "active",
+      "notice_title": "",
+      "notice_message": "",
+      "notice_url": "",
+      "tag": "Court-Tested No-Logs • API Port Forwarding",
+      "servers": "3,300+ servers • 90+ countries",
+      "pools": "⚡ Fastest Server Auto-Benchmark",
+      "tokenFetch": "🟢 Automated Key Fetch via Token / Account Auth OR 44-char Key",
+      "supports_tokens": true,
+      "supports_pools": false,
+      "protocols": ["wireguard", "openvpn"],
+      "protocol_label": "🟢 WireGuard® NextGen + 🛡️ OpenVPN® (UDP & TCP :443)",
+      "protocol_notices": {},
+      "gate_modes": ["server", "manual", "custom"],
+      "gate_notices": {},
+      "groups": [
+        ["standard", "Standard (Fastest)"],
+        ["port_forward", "Port Forwarding Enabled"],
+        ["streaming", "Streaming Optimized"]
+      ],
+      "group_notices": {},
+      "groups_summary": "Standard, Port Forwarding, Streaming Optimized",
+      "portForward": "🟢 Automated PIA® API Inbound Port Lease",
+      "bestFor": "US & global regional coverage with automated API port forwarding",
+      "dealUrl": "https://popeye-d-sailor.github.io/go/pia"
+    }
+  }
+}
