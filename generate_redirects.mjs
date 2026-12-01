@@ -24,7 +24,7 @@ const REDIRECT_CONFIG = [
     name: 'Surfshark®',
     key: 'URL_SURFSHARK',
     slugs: ['surfshark', 'surf'],
-    target: 'https://surfshark.com/',
+    target: 'https://get.surfshark.net/aff_c?offer_id=2065&aff_id=51506',
     category: 'Commercial VPN Provider',
     badge: 'WireGuard®, MultiHop & OpenVPN®',
     desc: 'Automated key management and profile provisioning for the WireGuard® protocol, global city/country relay catalog, MultiHop pair discovery, and seamless Warm Standby failover integration.'
