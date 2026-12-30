@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <title>WGOPilot™ — Flight Control for WireGuard® &amp; OpenVPN® on OpenWrt®</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="WGOPilot™ is an enterprise-grade router VPN management suite, Avionics Web Cockpit, and 42-column SSH CLI for OpenWrt® (21.02 through 25.12+) supporting WireGuard®, OpenVPN®, AES-256 Hardware Vault encryption, and automated commercial VPN provider onboarding.">
+  <meta name="description" content="WGOPilot™ is a local-first router VPN management suite, Web Cockpit, and 42-column SSH CLI for OpenWrt® (21.02 through 25.12+) supporting WireGuard®, OpenVPN®, AES-256 Hardware Vault encryption, and commercial VPN provider onboarding.">
   <meta name="impact-site-verification" value="437bf73f-11ae-4bf5-b92b-ae7a3d50a557">
   <style>
     :root {
@@ -28,6 +28,15 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
     }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #1e293b;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #e2e8f0;
+    }
     .nav {
       position: sticky;
       top: 0;
@@ -49,16 +58,15 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       color: var(--text-main);
       font-weight: 700;
       font-size: 1.15rem;
       text-decoration: none;
     }
     .brand img {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
+      height: 34px;
+      width: auto;
     }
     .nav-links {
       display: flex;
@@ -86,10 +94,9 @@
       margin-bottom: 44px;
     }
     .hero-crest {
-      width: 88px;
-      height: 88px;
-      border-radius: 18px;
-      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.2);
+      width: 145px;
+      height: auto;
+      filter: drop-shadow(0 12px 26px rgba(56, 189, 248, 0.25));
       margin-bottom: 16px;
     }
     h1 {
@@ -172,6 +179,14 @@
       margin: 0;
       color: var(--text-muted);
       font-size: 0.96rem;
+    }
+    .tier-label {
+      margin: 0 0 14px 0;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
     }
     .gallery-grid {
       display: grid;
@@ -269,6 +284,11 @@
       padding: 2px 9px;
       border-radius: 999px;
     }
+    .pill-hybrid {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
     .pill-hw {
       color: #fbbf24;
       background: rgba(245, 158, 11, 0.12);
@@ -278,6 +298,52 @@
       margin: 0;
       font-size: 0.9rem;
       color: var(--text-muted);
+    }
+    .tier2-strip {
+      margin-top: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+    }
+    .tier2-header {
+      margin-bottom: 16px;
+    }
+    .tier2-header h3 {
+      margin: 0 0 6px 0;
+      color: var(--text-main);
+      font-size: 1.15rem;
+    }
+    .tier2-header p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .tier2-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .tier2-item {
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .tier2-item strong {
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.96rem;
+    }
+    .tier2-item span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: block;
     }
     .cta-btn {
       flex-shrink: 0;
@@ -346,16 +412,16 @@
     <section class="hero">
       <img class="hero-crest" src="/assets/wgopilot-crest.png" alt="WGOPilot Winged Shield Crest">
       <h1>WGOPilot™ — Flight Control for WireGuard® &amp; OpenVPN® on OpenWrt®</h1>
-      <p class="subtitle">Enterprise-Grade Router VPN Cockpit, 3-Step Provider Setup Wizard &amp; Autonomous Failover Suite</p>
+      <p class="subtitle">Local-First Router VPN Cockpit, 3-Step Provider Setup Wizard &amp; Automated Failover</p>
       <p class="hero-desc">
-        <strong>WGOPilot™</strong> transforms any compatible <strong>OpenWrt®</strong> router (<code>21.02</code> through <code>25.12+</code>) into a self-healing VPN gateway. Built with a zero-dependency Avionics Web Cockpit, a 42-column interactive SSH CLI, an AES-256 Hardware Vault, and native onboarding adapters for leading commercial VPN providers.
+        <strong>WGOPilot</strong> runs directly on <strong>OpenWrt</strong> (<code>21.02</code> through <code>25.12+</code>) to manage outbound WireGuard and OpenVPN tunnels, kill-switch firewall rules, and health-checked failover. It ships with a zero-dependency Web Cockpit, a 42-column interactive SSH CLI, an AES-256 Hardware Vault, and built-in onboarding adapters for major commercial VPN providers.
       </p>
       <div class="badge-row">
-        <span class="arch-badge">OpenWrt® 21.02 – 25.12+ (fw4 nftables &amp; fw3 iptables)</span>
-        <span class="arch-badge">WireGuard® &amp; OpenVPN® Dual-Engine</span>
+        <span class="arch-badge">OpenWrt 21.02 – 25.12+ (fw4 nftables &amp; fw3 iptables)</span>
+        <span class="arch-badge">WireGuard &amp; OpenVPN Dual-Engine</span>
         <span class="arch-badge">AES-256 Hardware-Bound Vault</span>
         <span class="arch-badge">100% Local • Zero Telemetry</span>
-        <span class="arch-badge">19 Languages</span>
+        <span class="arch-badge">20 Languages</span>
       </div>
       <div class="hero-actions">
         <a class="btn-primary" href="#screenshots">Explore Live Web Cockpit Screenshots</a>
@@ -366,7 +432,7 @@
 
     <section id="screenshots">
       <div class="section-head">
-        <h2>🖥️ Live Avionics Web Cockpit &amp; 3-Step Provider Onboarding Wizard</h2>
+        <h2>Live Avionics Web Cockpit &amp; 3-Step Provider Setup Wizard</h2>
         <p>Captured directly from a live OpenWrt® router running the WGOPilot™ Web Cockpit and LuCI RPC backend.</p>
       </div>
       <div class="gallery-grid">
@@ -376,7 +442,7 @@
           </a>
           <div class="shot-caption">
             <h3>1. Guided 3-Step Provider, Key &amp; First-Flight Setup Wizard (<code>#/setup</code>)</h3>
-            <p>Walks home and prosumer users through commercial VPN provider selection (<strong>NordVPN®</strong>, <strong>Surfshark®</strong>, <strong>Proton VPN®</strong>, <strong>Private Internet Access® / PIA®</strong>, <strong>Mullvad®</strong>, or Custom <code>.conf</code>/<code>.ovpn</code>), automated token/key registration in the AES-256 Hardware Vault, and first-flight leak verification—plus direct signup links for users who need a subscription.</p>
+            <p>Walks users through commercial VPN provider selection (<strong>NordVPN®</strong>, <strong>Surfshark®</strong>, <strong>Private Internet Access® / PIA®</strong>, <strong>Mullvad®</strong>, <strong>Proton VPN®</strong>, or standard <code>.conf</code>/<code>.ovpn</code> import), AES-256 Hardware Vault key storage, and first-flight leak verification.</p>
           </div>
         </div>
 
@@ -386,7 +452,7 @@
           </a>
           <div class="shot-caption">
             <h3>2. Main Flight Deck &amp; 4-Card Avionics HUD (<code>#/cockpit</code>)</h3>
-            <p>At-a-glance status bar displaying live tunnel protocol (Outbound <strong>WireGuard®</strong> / <strong>OpenVPN®</strong> &amp; Inbound Home VPN Server), active city/country gateway, Cabin Seal (Kill Switch) state, Autopilot watchdog status, and 1-click Flight Mode Presets (<em>Standard</em>, <em>Gaming</em>, <em>Streaming</em>, <em>Max Privacy</em>).</p>
+            <p>At-a-glance status bar displaying live tunnel protocol (Outbound <strong>WireGuard®</strong> / <strong>OpenVPN®</strong> &amp; Inbound Home VPN Server), active city/country gateway, Cabin Seal (Kill Switch) state, Autopilot watchdog status, and 1-click Flight Mode Presets (<em>Streaming</em>, <em>Gaming</em>, <em>P2P</em>, <em>Privacy</em>, and <em>Whole-Home</em>).</p>
           </div>
         </div>
 
@@ -406,7 +472,7 @@
           </a>
           <div class="shot-caption">
             <h3>4. 5-Section Avionics Settings &amp; Real-Time Input Border Key (<code>#/settings</code>)</h3>
-            <p>Fine-grained control over Tunnel MTU &amp; TCP MSS Clamping, DNS-over-HTTPS / Private VPN DNS resolvers, IPv6 leak policy, USB tethering uplinks, and hardware LED bindings—with instant color-coded control borders (<em>Recommended</em>, <em>Custom Value</em>, <em>Unsaved</em>).</p>
+            <p>Fine-grained control over Tunnel MTU &amp; TCP MSS Clamping, DNS-over-HTTPS / Private VPN DNS resolvers, IPv6 leak policy, USB tethering uplinks, and hardware LED bindings—with color-coded control borders (<em>Recommended</em>, <em>Custom Value</em>, <em>Unsaved</em>).</p>
           </div>
         </div>
       </div>
@@ -414,212 +480,227 @@
 
     <section id="architecture">
       <div class="section-head">
-        <h2>🛡️ Core Engineering &amp; Security Architecture</h2>
-        <p>Built in POSIX <code>/bin/sh</code>, OpenWrt® <code>ucode</code> (<code>rpcd</code>), and zero-build ES6 JavaScript to run smoothly on everything from 64MB travel routers to multi-gigabit ARM64/x86_64 gateways.</p>
+        <h2>Core Engineering &amp; Security Architecture</h2>
+        <p>Written in POSIX <code>/bin/sh</code>, OpenWrt® <code>ucode</code> (<code>rpcd</code>), and zero-build ES6 JavaScript to run smoothly on 64MB travel routers through multi-gigabit ARM64/x86_64 gateways.</p>
       </div>
       <div class="feature-grid">
         <div class="feature-box">
-          <h3>🔒 Fail-Closed Cabin Seal (<code>fw4</code> &amp; <code>fw3</code> Kill Switch)</h3>
+          <h3>Fail-Closed Cabin Seal (<code>fw4</code> &amp; <code>fw3</code> Kill Switch)</h3>
           <p>Atomic kernel-level firewall rules for both modern <code>fw4</code> (<code>nftables</code>) and legacy <code>fw3</code> (<code>iptables</code>) that prevent LAN-to-WAN traffic leaks during tunnel handshakes, key rotation, or upstream ISP dropouts.</p>
         </div>
         <div class="feature-box">
-          <h3>🤖 Autonomous Autopilot &amp; Warm Standby</h3>
-          <p>Continuous latency and packet-loss telemetry with automatic failover to pre-staged Warm Standby endpoints and optional 1-click Censorship Shield (OpenVPN® TCP :443 Stealth fallback).</p>
+          <h3>Autonomous Autopilot &amp; Warm Standby</h3>
+          <p>Continuous latency and packet-loss checks with automatic failover to pre-staged Warm Standby endpoints and optional 1-click Censorship Shield (OpenVPN® TCP :443 Stealth fallback).</p>
         </div>
         <div class="feature-box">
-          <h3>🔀 Policy-Based Split-Tunneling (Table 100)</h3>
+          <h3>Policy-Based Split-Tunneling (Table 100)</h3>
           <p>Route specific LAN devices (Smart TVs, work laptops, gaming consoles) or domain/application presets through the VPN tunnel, direct ISP WAN, or scheduled bedtime rules without weakening leak protection.</p>
         </div>
         <div class="feature-box">
-          <h3>🔐 AES-256 Hardware-Bound Cryptographic Vault</h3>
-          <p>Encrypts all WireGuard® private keys, OpenVPN® credentials, and commercial provider API tokens at rest using hardware-derived entropy in <code>/etc/wgopilot/vault/</code>.</p>
+          <h3>AES-256 Hardware-Bound Cryptographic Vault</h3>
+          <p>Encrypts all WireGuard® private keys, OpenVPN credentials, and commercial provider API tokens at rest using hardware-derived entropy in <code>/etc/wgopilot/vault/</code>.</p>
         </div>
         <div class="feature-box">
-          <h3>📟 42-Column SSH CLI &amp; Mobile Termux Parity</h3>
+          <h3>42-Column SSH CLI &amp; Mobile Termux Parity</h3>
           <p>Every capability in the Web Cockpit is also available over SSH inside a strict 42-column terminal interface designed for narrow smartphone SSH screens and headless administration.</p>
         </div>
         <div class="feature-box">
-          <h3>🌍 19-Language Native Localization</h3>
-          <p>Complete UI, interactive help cards, and documentation localization across 19 languages, including full RTL layout support for Arabic, Persian, Hebrew, and Urdu.</p>
+          <h3>20-Language Localization (3 RTL Scripts)</h3>
+          <p>Built-in English plus 19 on-demand language packs (20 languages total) across the Web Cockpit, interactive CLI help, and documentation—with full RTL layout support for Arabic, Persian/Farsi, and Hebrew.</p>
         </div>
       </div>
     </section>
 
     <section id="providers">
       <div class="section-head">
-        <h2>🌐 Commercial VPN Provider Integration &amp; Official Partner Links</h2>
-        <p>WGOPilot™ includes built-in onboarding adapters and an optional in-app Partner Deals directory for users configuring a commercial VPN subscription on their OpenWrt® router.</p>
+        <h2>Compatible VPN Providers &amp; Integration</h2>
+        <p>WGOPilot™ supports five commercial providers with built-in onboarding adapters, plus standard <code>.conf</code> and <code>.ovpn</code> file imports from any VPN service or self-hosted server.</p>
       </div>
+
+      <p class="tier-label">Tier 1 — Built-In Automated Providers</p>
       <div class="card-grid">
-      <div class="card">
-        <div class="card-top">
-          <div>
-            <h3 class="card-title">NordVPN®</h3>
-            <span class="pill">NordLynx® (WireGuard®) & OpenVPN®</span>
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">NordVPN®</h3>
+              <span class="pill">NordLynx® (WireGuard®) &amp; OpenVPN®</span>
+            </div>
+            <a class="cta-btn" href="/go/nordvpn" target="_blank" rel="noopener">Visit Official Site ↗</a>
           </div>
-          <a class="cta-btn" href="/go/nordvpn" target="_blank" rel="noopener">Visit Official Site ↗</a>
+          <p class="card-desc">Automated token provisioning and key registration for NordLynx (built on WireGuard), live server load and city/country catalog discovery, plus OpenVPN UDP and TCP :443 Stealth fallback profiles.</p>
         </div>
-        <p class="card-desc">Automated token provisioning and key registration for NordLynx® (built on the WireGuard® protocol), real-time server load and city/country catalog discovery, and OpenVPN® UDP/TCP :443 Stealth fallback profiles.</p>
-      </div>
-      <div class="card">
-        <div class="card-top">
-          <div>
-            <h3 class="card-title">Surfshark®</h3>
-            <span class="pill">WireGuard®, MultiHop & OpenVPN®</span>
+
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">Surfshark®</h3>
+              <span class="pill">WireGuard®, MultiHop &amp; OpenVPN®</span>
+            </div>
+            <a class="cta-btn" href="/go/surfshark" target="_blank" rel="noopener">Visit Official Site ↗</a>
           </div>
-          <a class="cta-btn" href="/go/surfshark" target="_blank" rel="noopener">Visit Official Site ↗</a>
+          <p class="card-desc">Automated WireGuard key management and profile provisioning, global city/country relay catalog, MultiHop pair discovery, OpenVPN support, and Warm Standby failover integration.</p>
         </div>
-        <p class="card-desc">Automated key management and profile provisioning for the WireGuard® protocol, global city/country relay catalog, MultiHop pair discovery, and seamless Warm Standby failover integration.</p>
-      </div>
-      <div class="card">
-        <div class="card-top">
-          <div>
-            <h3 class="card-title">Proton VPN®</h3>
-            <span class="pill">WireGuard®, Secure Core & NAT-PMP</span>
+
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">Private Internet Access® (PIA®)</h3>
+              <span class="pill">WireGuard® API, OpenVPN® &amp; Port Forwarding</span>
+            </div>
+            <a class="cta-btn" href="/go/pia" target="_blank" rel="noopener">Visit Official Site ↗</a>
           </div>
-          <a class="cta-btn" href="/go/protonvpn" target="_blank" rel="noopener">Visit Official Site ↗</a>
+          <p class="card-desc">Automated token authentication, WireGuard public key registration against PIA NextGen gateways, OpenVPN UDP/TCP profiles, live region latency probing, and built-in Port Forwarding daemon control.</p>
         </div>
-        <p class="card-desc">Native profile management for the WireGuard® and OpenVPN® protocols, Secure Core routing, P2P relay optimization, and automated NAT-PMP Port Forwarding integration.</p>
-      </div>
-      <div class="card">
-        <div class="card-top">
-          <div>
-            <h3 class="card-title">Private Internet Access® (PIA®)</h3>
-            <span class="pill">WireGuard® API & Port Forwarding</span>
+
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">Mullvad®</h3>
+              <span class="pill">WireGuard® Only</span>
+            </div>
+            <a class="cta-btn" href="/go/mullvad" target="_blank" rel="noopener">Visit Official Site ↗</a>
           </div>
-          <a class="cta-btn" href="/go/pia" target="_blank" rel="noopener">Visit Official Site ↗</a>
+          <p class="card-desc">Automated 16-digit account token key registration, native WireGuard relay catalog discovery, multihop/bridge entry-exit pairing, and AES-256 Hardware Vault protection for WireGuard <code>.conf</code> profiles (Mullvad operates exclusively on WireGuard).</p>
         </div>
-        <p class="card-desc">Automated token authentication, WireGuard® public key registration against PIA® NextGen gateways, live region latency probing, and built-in PIA® Port Forwarding daemon lifecycle control.</p>
-      </div>
-      <div class="card">
-        <div class="card-top">
-          <div>
-            <h3 class="card-title">Mullvad®</h3>
-            <span class="pill">WireGuard® Relays & Multihop</span>
+
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">Proton VPN®</h3>
+              <span class="pill pill-hybrid">Hybrid • WireGuard®, OpenVPN® &amp; NAT-PMP</span>
+            </div>
+            <a class="cta-btn" href="/go/protonvpn" target="_blank" rel="noopener">Visit Official Site ↗</a>
           </div>
-          <a class="cta-btn" href="/go/mullvad" target="_blank" rel="noopener">Visit Official Site ↗</a>
+          <p class="card-desc">Hybrid onboarding combining automated live country, city, and server-load browsing with Proton portal <code>.conf</code> and <code>.ovpn</code> profile import, Secure Core routing, P2P relay selection, and automated NAT-PMP Port Forwarding.</p>
         </div>
-        <p class="card-desc">Native relay catalog discovery, multihop/bridge entry-exit pairing, and AES-256 Hardware Vault key protection for `.conf` and `.ovpn` router profiles.</p>
       </div>
-      <div class="card">
-        <div class="card-top">
-          <div>
-            <h3 class="card-title">IVPN®</h3>
-            <span class="pill">WireGuard® & Multi-Hop</span>
+
+      <div class="tier2-strip">
+        <div class="tier2-header">
+          <h3>Tier 2 — Works With Any Standard WireGuard® <code>.conf</code> or OpenVPN® <code>.ovpn</code> Provider</h3>
+          <p>WGOPilot imports standard <code>.conf</code> and <code>.ovpn</code> files from any provider directly into the AES-256 Hardware Vault—with full Cabin Seal kill-switch rules, DNS leak protection, per-device split-tunneling, and Autopilot health checks.</p>
+        </div>
+        <div class="tier2-list">
+          <div class="tier2-item">
+            <div>
+              <strong>IVPN®</strong>
+              <span>Import standard WireGuard <code>.conf</code> or OpenVPN <code>.ovpn</code> profiles, including Multi-Hop endpoints.</span>
+            </div>
+            <a class="cta-btn" href="/go/ivpn" target="_blank" rel="noopener">Official Site ↗</a>
           </div>
-          <a class="cta-btn" href="/go/ivpn" target="_blank" rel="noopener">Visit Official Site ↗</a>
-        </div>
-        <p class="card-desc">Standard WireGuard® `.conf` and OpenVPN® `.ovpn` Hardware Vault import, DNS leak protection, and automated Autopilot health monitoring.</p>
-      </div>
-      <div class="card">
-        <div class="card-top">
-          <div>
-            <h3 class="card-title">Windscribe®</h3>
-            <span class="pill">WireGuard® & OpenVPN® Profiles</span>
+          <div class="tier2-item">
+            <div>
+              <strong>Windscribe®</strong>
+              <span>Import Windscribe router WireGuard <code>.conf</code> or OpenVPN <code>.ovpn</code> configs with custom port choices.</span>
+            </div>
+            <a class="cta-btn" href="/go/windscribe" target="_blank" rel="noopener">Official Site ↗</a>
           </div>
-          <a class="cta-btn" href="/go/windscribe" target="_blank" rel="noopener">Visit Official Site ↗</a>
+          <div class="tier2-item">
+            <div>
+              <strong>AirVPN®, ExpressVPN® OpenVPN &amp; Self-Hosted</strong>
+              <span>Use standard <code>.ovpn</code> / <code>.conf</code> exports from AirVPN, ExpressVPN (OpenVPN), or your own WireGuard / OpenVPN server.</span>
+            </div>
+          </div>
         </div>
-        <p class="card-desc">Full compatibility with Windscribe® router WireGuard® and OpenVPN® configurations, custom port selection, and per-device split-tunneling.</p>
-      </div>
       </div>
     </section>
 
     <section id="hardware">
       <div class="section-head">
-        <h2>📡 Recommended OpenWrt® Router Hardware for WGOPilot™</h2>
+        <h2>Recommended OpenWrt® Router Hardware for WGOPilot™</h2>
         <p>Multi-core ARM64 home routers, pocket travel gateways, and wired security appliances tested for high-throughput WireGuard® and OpenVPN® routing.</p>
       </div>
       <div class="card-grid">
-      <div class="card">
-        <div class="card-top">
-          <div>
-            <h3 class="card-title">GL.iNet® Flint 2 (GL-MT6000)</h3>
-            <span class="pill pill-hw">Home Flagship • Wi-Fi 6 • Dual 2.5GbE</span>
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">GL.iNet® Flint 2 (GL-MT6000)</h3>
+              <span class="pill pill-hw">Home Flagship • Wi-Fi 6 • Dual 2.5GbE</span>
+            </div>
+            <a class="cta-btn cta-hw" href="/go/hw-flint2" target="_blank" rel="noopener">Check Price ↗</a>
           </div>
-          <a class="cta-btn cta-hw" href="/go/hw-flint2" target="_blank" rel="noopener">Check Price ↗</a>
+          <p class="card-desc">Quad-Core 2.0 GHz ARM64 Filogic 830 processor with 1GB RAM and dual 2.5GbE ports. Delivers up to ~900 Mbps sustained WireGuard throughput on OpenWrt.</p>
         </div>
-        <p class="card-desc">Quad-Core 2.0 GHz ARM64 Filogic 830 processor with 1GB RAM and dual 2.5GbE ports. Delivers up to ~900 Mbps sustained WireGuard® throughput on OpenWrt®.</p>
-      </div>
-      <div class="card">
-        <div class="card-top">
-          <div>
-            <h3 class="card-title">GL.iNet® Beryl AX (GL-MT3000)</h3>
-            <span class="pill pill-hw">Pocket Travel Gateway • Wi-Fi 6 • 2.5GbE WAN</span>
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">GL.iNet Beryl AX (GL-MT3000)</h3>
+              <span class="pill pill-hw">Pocket Travel Gateway • Wi-Fi 6 • 2.5GbE WAN</span>
+            </div>
+            <a class="cta-btn cta-hw" href="/go/hw-beryl" target="_blank" rel="noopener">Check Price ↗</a>
           </div>
-          <a class="cta-btn cta-hw" href="/go/hw-beryl" target="_blank" rel="noopener">Check Price ↗</a>
+          <p class="card-desc">Dual-Core 1.3 GHz ARM64 travel router with USB-C power, 2.5GbE WAN port, and native compatibility with WGOPilot Hotel &amp; Airport Captive Portal Login Assist.</p>
         </div>
-        <p class="card-desc">Dual-Core 1.3 GHz ARM64 travel router with USB-C power, 2.5GbE WAN port, and native compatibility with WGOPilot™ Hotel & Airport Captive Portal Login Assist.</p>
-      </div>
-      <div class="card">
-        <div class="card-top">
-          <div>
-            <h3 class="card-title">GL.iNet® Slate AX (GL-AXT1800)</h3>
-            <span class="pill pill-hw">Gigabit Travel Router • Wi-Fi 6</span>
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">GL.iNet Slate AX (GL-AXT1800)</h3>
+              <span class="pill pill-hw">Gigabit Travel Router • Wi-Fi 6</span>
+            </div>
+            <a class="cta-btn cta-hw" href="/go/hw-slate" target="_blank" rel="noopener">Check Price ↗</a>
           </div>
-          <a class="cta-btn cta-hw" href="/go/hw-slate" target="_blank" rel="noopener">Check Price ↗</a>
+          <p class="card-desc">Quad-Core 1.2 GHz ARM processor with 3x Gigabit Ethernet ports, USB 3.0 tethering, and MicroSD storage expansion.</p>
         </div>
-        <p class="card-desc">Quad-Core 1.2 GHz ARM processor with 3x Gigabit Ethernet ports, USB 3.0 tethering, and MicroSD storage expansion.</p>
-      </div>
-      <div class="card">
-        <div class="card-top">
-          <div>
-            <h3 class="card-title">GL.iNet® Brume 2 (GL-MT2500)</h3>
-            <span class="pill pill-hw">Dedicated Wired VPN Gateway • 2.5GbE WAN</span>
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">GL.iNet Brume 2 (GL-MT2500)</h3>
+              <span class="pill pill-hw">Dedicated Wired VPN Gateway • 2.5GbE WAN</span>
+            </div>
+            <a class="cta-btn cta-hw" href="/go/hw-brume2" target="_blank" rel="noopener">Check Price ↗</a>
           </div>
-          <a class="cta-btn cta-hw" href="/go/hw-brume2" target="_blank" rel="noopener">Check Price ↗</a>
+          <p class="card-desc">Compact headless wired gateway designed to sit inline behind an existing ISP modem or mesh Wi-Fi system as a dedicated VPN router.</p>
         </div>
-        <p class="card-desc">Compact headless wired security gateway designed to sit inline behind an existing ISP modem or mesh Wi-Fi system as a dedicated WGOPilot™ VPN accelerator.</p>
-      </div>
-      <div class="card">
-        <div class="card-top">
-          <div>
-            <h3 class="card-title">Cudy WR3000 (Wi-Fi 6)</h3>
-            <span class="pill pill-hw">Value Home Pick • ARM64 Filogic 820</span>
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">Cudy WR3000 (Wi-Fi 6)</h3>
+              <span class="pill pill-hw">Value Home Pick • ARM64 Filogic 820</span>
+            </div>
+            <a class="cta-btn cta-hw" href="/go/hw-cudy" target="_blank" rel="noopener">Check Price ↗</a>
           </div>
-          <a class="cta-btn cta-hw" href="/go/hw-cudy" target="_blank" rel="noopener">Check Price ↗</a>
+          <p class="card-desc">Budget-friendly dual-core ARM64 Wi-Fi 6 router with mainline OpenWrt support and hardware-assisted routing.</p>
         </div>
-        <p class="card-desc">Budget-friendly dual-core ARM64 Wi-Fi 6 router with mainline OpenWrt® support and fast hardware-assisted routing.</p>
-      </div>
-      <div class="card">
-        <div class="card-top">
-          <div>
-            <h3 class="card-title">Banana Pi BPI-R3 / BPI-R4</h3>
-            <span class="pill pill-hw">Enthusiast 2.5G / 10G SFP+ Platform</span>
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">Banana Pi BPI-R3 / BPI-R4</h3>
+              <span class="pill pill-hw">Enthusiast 2.5G / 10G SFP+ Platform</span>
+            </div>
+            <a class="cta-btn cta-hw" href="/go/hw-banana" target="_blank" rel="noopener">Check Price ↗</a>
           </div>
-          <a class="cta-btn cta-hw" href="/go/hw-banana" target="_blank" rel="noopener">Check Price ↗</a>
+          <p class="card-desc">High-throughput multi-gigabit OpenWrt reference board for gigabit fiber uplinks and multi-tunnel routing.</p>
         </div>
-        <p class="card-desc">High-performance multi-gigabit OpenWrt® reference board for gigabit fiber uplinks and heavy multi-tunnel workloads.</p>
-      </div>
-      <div class="card">
-        <div class="card-top">
-          <div>
-            <h3 class="card-title">FriendlyElec NanoPi R4S / R5S / R6S</h3>
-            <span class="pill pill-hw">CNC Metal Multi-Gigabit Appliance</span>
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">FriendlyElec NanoPi R4S / R5S / R6S</h3>
+              <span class="pill pill-hw">CNC Metal Multi-Gigabit Appliance</span>
+            </div>
+            <a class="cta-btn cta-hw" href="/go/hw-friendly" target="_blank" rel="noopener">Check Price ↗</a>
           </div>
-          <a class="cta-btn cta-hw" href="/go/hw-friendly" target="_blank" rel="noopener">Check Price ↗</a>
+          <p class="card-desc">Rockchip ARM64 multi-core wired appliance delivering near-line-rate 1G/2.5G WireGuard and OpenVPN throughput.</p>
         </div>
-        <p class="card-desc">Rockchip ARM64 multi-core wired appliance delivering near-line-rate 1G/2.5G WireGuard® and OpenVPN® encryption.</p>
-      </div>
-      <div class="card">
-        <div class="card-top">
-          <div>
-            <h3 class="card-title">GL.iNet® Full Router Lineup</h3>
-            <span class="pill pill-hw">Wi-Fi 7 & Wi-Fi 6 Home & Travel Series</span>
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">GL.iNet Full Router Lineup</h3>
+              <span class="pill pill-hw">Wi-Fi 7 &amp; Wi-Fi 6 Home &amp; Travel Series</span>
+            </div>
+            <a class="cta-btn cta-hw" href="/go/glinet" target="_blank" rel="noopener">Check Price ↗</a>
           </div>
-          <a class="cta-btn cta-hw" href="/go/glinet" target="_blank" rel="noopener">Check Price ↗</a>
+          <p class="card-desc">Explore the complete GL.iNet OpenWrt-based router lineup including Flint 2, Flint 3, Beryl AX, Beryl 7, Slate AX, and Spitz AX 5G.</p>
         </div>
-        <p class="card-desc">Explore the complete GL.iNet® OpenWrt®-based router lineup including Flint 2, Flint 3, Beryl AX, Beryl 7, Slate AX, and Spitz AX 5G.</p>
-      </div>
-      <div class="card">
-        <div class="card-top">
-          <div>
-            <h3 class="card-title">All Compatible OpenWrt® Hardware</h3>
-            <span class="pill pill-hw">Curated OpenWrt® Hardware Directory</span>
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">All Compatible OpenWrt Hardware</h3>
+              <span class="pill pill-hw">Curated OpenWrt Hardware Directory</span>
+            </div>
+            <a class="cta-btn cta-hw" href="/go/hardware" target="_blank" rel="noopener">Check Price ↗</a>
           </div>
-          <a class="cta-btn cta-hw" href="/go/hardware" target="_blank" rel="noopener">Check Price ↗</a>
+          <p class="card-desc">Browse compatible OpenWrt home routers, travel gateways, and multi-gigabit wired appliances on Amazon.</p>
         </div>
-        <p class="card-desc">Browse compatible OpenWrt® home routers, travel gateways, and multi-gigabit wired appliances on Amazon.</p>
-      </div>
       </div>
     </section>
 
@@ -630,10 +711,10 @@
       </p>
       <div class="legal-box">
         <p style="margin: 0 0 10px 0;">
-          <strong>FTC Affiliate &amp; Amazon Associates Disclosure (16 CFR Part 255):</strong> WGOPilot™ and this website include referral and affiliate links for select commercial VPN services and router hardware. If you choose to purchase a subscription or hardware device through one of these links, the project maintainer may receive an affiliate commission at no additional cost to you. <strong>As an Amazon Associate I earn from qualifying purchases.</strong> Provider compatibility, telemetry, and routing features in WGOPilot™ operate identically regardless of how a subscription or device was obtained.
+          <strong>FTC Affiliate &amp; Amazon Associates Disclosure (16 CFR Part 255):</strong> WGOPilot™ and this website include referral and affiliate links for select commercial VPN services and router hardware. If you choose to purchase a subscription or hardware device through one of these links, the project maintainer may receive an affiliate commission at no additional cost to you. <strong>As an Amazon Associate I earn from qualifying purchases.</strong> Provider compatibility, telemetry, and routing features in WGOPilot operate identically regardless of how a subscription or device was obtained.
         </p>
         <p style="margin: 0;">
-          <strong>Copyright, Dual License &amp; Third-Party Trademark Notice:</strong> Copyright &copy; 2026 Popeye-D-Sailor (Dual License: Free for Personal &amp; Non-Commercial Home Use; Commercial License Required for Commercial, MSP &amp; Fleet Use). &ldquo;WGOPilot&trade;&rdquo; and the WGOPilot Winged Shield Crest are trademarks of Popeye-D-Sailor. &ldquo;WireGuard&reg;&rdquo; is a registered trademark of Jason A. Donenfeld. &ldquo;OpenVPN&reg;&rdquo; is a registered trademark of OpenVPN Inc. &ldquo;OpenWrt&reg;&rdquo; is a registered trademark of Software in the Public Interest, Inc. (SPI). &ldquo;GL.iNet&reg;&rdquo; is a registered trademark of GL Technologies. &ldquo;Linksys&reg;&rdquo; is a registered trademark of Linksys Holdings, Inc. Commercial VPN and DNS provider names (including NordVPN&reg;, NordLynx&reg;, Surfshark&reg;, Proton VPN&reg;, Private Internet Access&reg; / PIA&reg;, Mullvad&reg;, IVPN&reg;, Windscribe&reg;, Cloudflare&reg;, and Quad9&reg;) are trademarks&trade; or registered&reg; trademarks of their respective owners and are referenced solely under nominative fair use to indicate user-configured compatibility without implying corporate endorsement or affiliation.
+          <strong>Copyright, Dual License &amp; Third-Party Trademark Notice:</strong> Copyright &copy; 2026 Popeye-D-Sailor (Dual License: Free for Personal &amp; Non-Commercial Home Use; Commercial License Required for Commercial, MSP &amp; Fleet Use). &ldquo;WGOPilot&trade;&rdquo; and the WGOPilot Winged Shield Crest are trademarks of Popeye-D-Sailor. &ldquo;WireGuard&reg;&rdquo; is a registered trademark of Jason A. Donenfeld. &ldquo;OpenVPN&reg;&rdquo; is a registered trademark of OpenVPN Inc. &ldquo;OpenWrt&reg;&rdquo; is a registered trademark of Software in the Public Interest, Inc. (SPI). &ldquo;GL.iNet&reg;&rdquo; is a registered trademark of GL Technologies. &ldquo;Linksys&reg;&rdquo; is a registered trademark of Linksys Holdings, Inc. Commercial VPN and DNS provider names (including NordVPN&reg;, NordLynx&reg;, Surfshark&reg;, Private Internet Access&reg; / PIA&reg;, Mullvad&reg;, Proton VPN&reg;, IVPN&reg;, Windscribe&reg;, AirVPN&reg;, ExpressVPN&reg;, Cloudflare&reg;, and Quad9&reg;) are trademarks&trade; or registered&reg; trademarks of their respective owners and are referenced solely under nominative fair use to indicate user-configured compatibility without implying corporate endorsement or affiliation.
         </p>
         <p style="margin: 8px 0 0 0; font-size: 0.72rem; color: #475569;">Impact-Site-Verification: 437bf73f-11ae-4bf5-b92b-ae7a3d50a557</p>
       </div>

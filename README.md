@@ -1,19 +1,21 @@
-# ✈️ WGOPilot™ — Official Product Showcase, Provider Integration & Hardware Website
+# WGOPilot™ — Official Product Showcase, Provider Integration & Hardware Website
 
 Official public website and remote partner manifest repository for [**WGOPilot™ — Flight Control for WireGuard® & OpenVPN® on OpenWrt®**](https://popeye-d-sailor.github.io/), created and maintained by [**Popeye-D-Sailor**](https://github.com/Popeye-D-Sailor).
 
-- 🌐 **Live Product Website**: [https://popeye-d-sailor.github.io/](https://popeye-d-sailor.github.io/)
-- 👤 **Developer Profile**: [https://github.com/Popeye-D-Sailor](https://github.com/Popeye-D-Sailor)
+- **Live Product Website**: [https://popeye-d-sailor.github.io/](https://popeye-d-sailor.github.io/)
+- **Developer Profile**: [https://github.com/Popeye-D-Sailor](https://github.com/Popeye-D-Sailor)
 
 ---
 
-## 🖥️ Live Web Cockpit & 3-Step Provider Setup Wizard Preview
+## Live Web Cockpit & 3-Step Provider Setup Wizard Preview
 
 ### 1. Guided 3-Step Provider, Key & First-Flight Setup Wizard (`#/setup`)
 ![WGOPilot 3-Step Provider Setup Wizard](assets/screenshots/provider-setup-wizard.png)
 
 ### 2. Main Flight Deck & 4-Card Avionics HUD (`#/cockpit`)
 ![WGOPilot Main Flight Deck](assets/screenshots/cockpit-flight-deck.png)
+
+Flight Mode Presets: *Streaming*, *Gaming*, *P2P*, *Privacy*, and *Whole-Home*.
 
 ### 3. Flight Wizards Hub & 9 1-Click Task Assistants (`#/quick-setup`)
 ![WGOPilot Flight Wizards Hub](assets/screenshots/flight-wizards-hub.png)
@@ -23,19 +25,36 @@ Official public website and remote partner manifest repository for [**WGOPilot�
 
 ---
 
-## 🌐 Commercial VPN Provider Compatibility
+## Compatible VPN Providers
 
-| Provider | Native WGOPilot™ Integration | Official Link |
+### Tier 1 — Built-In Automated Providers
+
+| Provider | WGOPilot™ Integration | Official Link |
 | :--- | :--- | :--- |
-| **NordVPN®** | Automated token provisioning & key registration for **NordLynx®** (**WireGuard®**), real-time server load & city discovery, **OpenVPN®** UDP/TCP :443 profiles | [Visit NordVPN® ↗](https://popeye-d-sailor.github.io/go/nordvpn) |
-| **Surfshark®** | Automated **WireGuard®** key & profile provisioning, city/country relay catalog, MultiHop & Warm Standby failover | [Visit Surfshark® ↗](https://popeye-d-sailor.github.io/go/surfshark) |
-| **Proton VPN®** | Native **WireGuard®** & **OpenVPN®** profile management, Secure Core, P2P & NAT-PMP Port Forwarding | [Visit Proton VPN® ↗](https://popeye-d-sailor.github.io/go/protonvpn) |
-| **Private Internet Access® (PIA®)** | Automated token authentication, **WireGuard®** public key registration & automated PIA® Port Forwarding daemon | [Visit PIA® ↗](https://popeye-d-sailor.github.io/go/pia) |
-| **Mullvad®** | Native relay catalog discovery, multihop/bridge pairing & AES-256 Hardware Vault key management | [Visit Mullvad® ↗](https://popeye-d-sailor.github.io/go/mullvad) |
+| **NordVPN®** | Automated token provisioning & key registration for **NordLynx®** (**WireGuard®**), live server load & city discovery, **OpenVPN®** UDP & TCP :443 Stealth fallback | [Visit NordVPN ↗](https://popeye-d-sailor.github.io/go/nordvpn) |
+| **Surfshark®** | Automated WireGuard key & profile provisioning, city/country relay catalog, MultiHop pair discovery, OpenVPN support & Warm Standby failover | [Visit Surfshark ↗](https://popeye-d-sailor.github.io/go/surfshark) |
+| **Private Internet Access® (PIA®)** | Automated token authentication, WireGuard public key registration, OpenVPN profiles & automated Port Forwarding daemon | [Visit PIA ↗](https://popeye-d-sailor.github.io/go/pia) |
+| **Mullvad®** | **WireGuard only** — automated 16-digit account token key fetch, relay catalog discovery, multihop/bridge pairing & AES-256 Hardware Vault `.conf` protection | [Visit Mullvad ↗](https://popeye-d-sailor.github.io/go/mullvad) |
+| **Proton VPN®** | **Hybrid** — automated live country/city/load browsing paired with portal `.conf` / `.ovpn` import, Secure Core, P2P & automated NAT-PMP Port Forwarding | [Visit Proton VPN ↗](https://popeye-d-sailor.github.io/go/protonvpn) |
+
+### Tier 2 — Works With Any Standard WireGuard® `.conf` or OpenVPN® `.ovpn` Provider
+
+WGOPilot imports standard `.conf` and `.ovpn` files from any VPN provider or self-hosted server into the AES-256 Hardware Vault, with full Cabin Seal kill-switch protection, DNS leak prevention, split-tunneling, and Autopilot health checks:
+
+- **IVPN®** — Standard WireGuard `.conf` & OpenVPN `.ovpn` import ([Visit IVPN ↗](https://popeye-d-sailor.github.io/go/ivpn))
+- **Windscribe®** — Standard WireGuard `.conf` & OpenVPN `.ovpn` import with custom port choices ([Visit Windscribe ↗](https://popeye-d-sailor.github.io/go/windscribe))
+- **AirVPN®**, **ExpressVPN® OpenVPN**, or your own **self-hosted WireGuard / OpenVPN server**
 
 ---
 
-## ⚖️ FTC Affiliate Disclosure & Trademark Notice
+## Localization & Core Specs
+
+- **Supported OpenWrt® Releases**: `21.02`, `22.03`, `23.05`, `24.10`, and `25.12+` (`fw4` `nftables` & `fw3` `iptables`)
+- **20 Languages**: Built-in English plus 19 on-demand language packs, including full RTL layout support for Arabic, Persian/Farsi, and Hebrew
+
+---
+
+## FTC Affiliate Disclosure & Trademark Notice
 
 - **FTC & Amazon Associates Disclosure (16 CFR Part 255)**: WGOPilot™ and `https://popeye-d-sailor.github.io` contain referral and affiliate links for select VPN services and router hardware. If you purchase a subscription or device through one of these links, the project maintainer may receive an affiliate commission at no additional cost to you. **As an Amazon Associate I earn from qualifying purchases.**
 - **Copyright & Trademarks**: Copyright © 2026 Popeye-D-Sailor. "WGOPilot™" is a trademark of Popeye-D-Sailor. "WireGuard®" is a registered trademark of Jason A. Donenfeld. "OpenVPN®" is a registered trademark of OpenVPN Inc. "OpenWrt®" is a registered trademark of Software in the Public Interest, Inc. (SPI). All third-party product and company names are trademarks™ or registered® trademarks of their respective holders.
