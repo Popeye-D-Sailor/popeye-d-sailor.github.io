@@ -6,6 +6,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="WGOPilot™ is a local-first router VPN management suite, Web Cockpit, and 42-column SSH CLI for OpenWrt® (21.02 through 25.12+) supporting WireGuard®, OpenVPN®, AES-256 Hardware Vault encryption, and commercial VPN provider onboarding.">
   <meta name="impact-site-verification" value="437bf73f-11ae-4bf5-b92b-ae7a3d50a557">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "WGOPilot™",
+    "alternateName": "WGOPilot",
+    "applicationCategory": "NetworkingApplication",
+    "operatingSystem": "OpenWrt 21.02, OpenWrt 22.03, OpenWrt 23.05, OpenWrt 24.10, OpenWrt 25.12+",
+    "softwareVersion": "1.0.0",
+    "description": "Local-first router VPN management suite, Avionics Web Cockpit, and 42-column SSH CLI for OpenWrt® supporting WireGuard®, OpenVPN®, fw4 nftables & fw3 iptables Cabin Seal kill switch, Policy-Based Split-Tunneling, AES-256 Hardware Vault encryption, and zero-.conf provider onboarding.",
+    "url": "https://popeye-d-sailor.github.io/",
+    "author": {
+      "@type": "Person",
+      "name": "Popeye-D-Sailor",
+      "url": "https://github.com/Popeye-D-Sailor"
+    },
+    "license": "https://popeye-d-sailor.github.io/#legal",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "Free for personal and non-commercial home use; commercial license required for commercial, MSP, and fleet deployments."
+    },
+    "featureList": [
+      "Zero-.conf and .ovpn file onboarding for NordVPN, Surfshark, Private Internet Access (PIA), and Mullvad",
+      "Hybrid live country/city/load browsing and portal .conf/.ovpn import for Proton VPN",
+      "Standard .conf and .ovpn import for IVPN, Windscribe, AirVPN, ExpressVPN OpenVPN, and self-hosted servers",
+      "Fail-closed Cabin Seal kill switch for fw4 nftables and fw3 iptables",
+      "Autonomous Autopilot health monitoring and Warm Standby failover",
+      "Policy-Based Split-Tunneling (Table 100) by device, domain, and app preset",
+      "AES-256 Hardware-Bound Cryptographic Vault with zero telemetry",
+      "20 languages including RTL layout support for Arabic, Persian/Farsi, and Hebrew"
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg-main: #070b14;
@@ -345,6 +380,29 @@
       color: var(--text-muted);
       display: block;
     }
+    .zero-conf-callout {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 0 0 22px 0;
+      color: #e2e8f0;
+      font-size: 0.94rem;
+    }
+    .zero-conf-callout strong {
+      color: #34d399;
+    }
+    .tier2-actions {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
     .cta-btn {
       flex-shrink: 0;
       background: #1e293b;
@@ -498,7 +556,7 @@
         </div>
         <div class="feature-box">
           <h3>AES-256 Hardware-Bound Cryptographic Vault</h3>
-          <p>Encrypts all WireGuard® private keys, OpenVPN credentials, and commercial provider API tokens at rest using hardware-derived entropy in <code>/etc/wgopilot/vault/</code>.</p>
+          <p>Encrypts all WireGuard® private keys, OpenVPN® credentials, and commercial provider access credentials at rest using hardware-derived entropy in <code>/etc/wgopilot/vault/</code>.</p>
         </div>
         <div class="feature-box">
           <h3>42-Column SSH CLI &amp; Mobile Termux Parity</h3>
@@ -517,50 +575,54 @@
         <p>WGOPilot™ supports five commercial providers with built-in onboarding adapters, plus standard <code>.conf</code> and <code>.ovpn</code> file imports from any VPN service or self-hosted server.</p>
       </div>
 
+      <div class="zero-conf-callout">
+        <strong>Zero <code>.conf</code> or <code>.ovpn</code> Files Required:</strong> <strong>NordVPN®</strong>, <strong>Surfshark®</strong>, <strong>Private Internet Access® (PIA®)</strong>, and <strong>Mullvad®</strong> require zero manual config file downloads—enter your credential once and switch countries or cities in 1 click from the Web Cockpit or SSH CLI. <strong>Proton VPN®</strong> uses a <strong>Hybrid</strong> model (automated live server browsing + portal <code>.conf</code>/<code>.ovpn</code> import), and any other provider works via standard <code>.conf</code>/<code>.ovpn</code> import.
+      </div>
+
       <p class="tier-label">Tier 1 — Built-In Automated Providers</p>
       <div class="card-grid">
         <div class="card">
           <div class="card-top">
             <div>
               <h3 class="card-title">NordVPN®</h3>
-              <span class="pill">NordLynx® (WireGuard®) &amp; OpenVPN®</span>
+              <span class="pill">Access Token (or WireGuard® Private Key) • NordLynx® &amp; OpenVPN®</span>
             </div>
             <a class="cta-btn" href="/go/nordvpn" target="_blank" rel="noopener">Visit Official Site ↗</a>
           </div>
-          <p class="card-desc">Automated token provisioning and key registration for NordLynx (built on WireGuard), live server load and city/country catalog discovery, plus OpenVPN UDP and TCP :443 Stealth fallback profiles.</p>
+          <p class="card-desc">Enter your NordVPN <strong>Access Token</strong> (or <strong>WireGuard® Private Key</strong>) once for automated NordLynx® (WireGuard®) key registration, live server load and city/country discovery, plus OpenVPN® UDP and TCP :443 Stealth fallback—no <code>.conf</code> or <code>.ovpn</code> files needed.</p>
         </div>
 
         <div class="card">
           <div class="card-top">
             <div>
               <h3 class="card-title">Surfshark®</h3>
-              <span class="pill">WireGuard®, MultiHop &amp; OpenVPN®</span>
+              <span class="pill">WireGuard® Private Key • MultiHop &amp; OpenVPN®</span>
             </div>
             <a class="cta-btn" href="/go/surfshark" target="_blank" rel="noopener">Visit Official Site ↗</a>
           </div>
-          <p class="card-desc">Automated WireGuard key management and profile provisioning, global city/country relay catalog, MultiHop pair discovery, OpenVPN support, and Warm Standby failover integration.</p>
+          <p class="card-desc">Automated <strong>WireGuard® Private Key</strong> provisioning with zero <code>.conf</code> file downloads, global city/country relay catalog, MultiHop pair discovery, OpenVPN® support, and Warm Standby failover integration.</p>
         </div>
 
         <div class="card">
           <div class="card-top">
             <div>
               <h3 class="card-title">Private Internet Access® (PIA®)</h3>
-              <span class="pill">WireGuard® API, OpenVPN® &amp; Port Forwarding</span>
+              <span class="pill">Account Login (Username &amp; Password) • WireGuard® &amp; OpenVPN®</span>
             </div>
             <a class="cta-btn" href="/go/pia" target="_blank" rel="noopener">Visit Official Site ↗</a>
           </div>
-          <p class="card-desc">Automated token authentication, WireGuard public key registration against PIA NextGen gateways, OpenVPN UDP/TCP profiles, live region latency probing, and built-in Port Forwarding daemon control.</p>
+          <p class="card-desc">Uses your <strong>Account Login (username &amp; password)</strong> with automatic session auth behind the scenes—no manual config files required. Handles WireGuard® public key registration against PIA NextGen gateways, OpenVPN® UDP/TCP profiles, live region latency probing, and automated Port Forwarding daemon control.</p>
         </div>
 
         <div class="card">
           <div class="card-top">
             <div>
               <h3 class="card-title">Mullvad®</h3>
-              <span class="pill">WireGuard® Only</span>
+              <span class="pill">16-Digit Account Number • WireGuard® Only</span>
             </div>
             <a class="cta-btn" href="/go/mullvad" target="_blank" rel="noopener">Visit Official Site ↗</a>
           </div>
-          <p class="card-desc">Automated 16-digit account token key registration, native WireGuard relay catalog discovery, multihop/bridge entry-exit pairing, and AES-256 Hardware Vault protection for WireGuard <code>.conf</code> profiles (Mullvad operates exclusively on WireGuard).</p>
+          <p class="card-desc"><strong>WireGuard® only</strong> — enter your <strong>16-digit Account Number</strong> once for automated key registration, native WireGuard® relay catalog discovery, multihop/bridge entry-exit pairing, and AES-256 Hardware Vault protection without manual <code>.conf</code> uploads.</p>
         </div>
 
         <div class="card">
@@ -571,7 +633,7 @@
             </div>
             <a class="cta-btn" href="/go/protonvpn" target="_blank" rel="noopener">Visit Official Site ↗</a>
           </div>
-          <p class="card-desc">Hybrid onboarding combining automated live country, city, and server-load browsing with Proton portal <code>.conf</code> and <code>.ovpn</code> profile import, Secure Core routing, P2P relay selection, and automated NAT-PMP Port Forwarding.</p>
+          <p class="card-desc"><strong>Hybrid</strong> onboarding combining automated live country, city, and server-load browsing with Proton portal <code>.conf</code> and <code>.ovpn</code> import, Secure Core routing, P2P relay selection, and automated NAT-PMP Port Forwarding.</p>
         </div>
       </div>
 
@@ -601,6 +663,11 @@
               <span>Use standard <code>.ovpn</code> / <code>.conf</code> exports from AirVPN, ExpressVPN (OpenVPN), or your own WireGuard / OpenVPN server.</span>
             </div>
           </div>
+        </div>
+        <div class="tier2-actions">
+          <span>Want native 1-click automation for another VPN provider?</span>
+          <a class="cta-btn" href="https://github.com/Popeye-D-Sailor/wgopilot/issues/new?template=provider_request.yml" target="_blank" rel="noopener">Request or Upvote a Native Provider ↗</a>
+          <a class="cta-btn" href="https://github.com/Popeye-D-Sailor/wgopilot/blob/main/PROVIDERS_ROADMAP.md" target="_blank" rel="noopener">Provider Integration Roadmap ↗</a>
         </div>
       </div>
     </section>
@@ -709,7 +776,7 @@
         <strong>WGOPilot™ Official Product &amp; Partner Portal</strong> • Created and Maintained by <a href="https://github.com/Popeye-D-Sailor">Popeye-D-Sailor</a> •
         Support via <a href="/go/kofi">Ko-fi</a> or <a href="/go/github-sponsors">GitHub Sponsors</a>
       </p>
-      <div class="legal-box">
+      <div class="legal-box" id="legal">
         <p style="margin: 0 0 10px 0;">
           <strong>FTC Affiliate &amp; Amazon Associates Disclosure (16 CFR Part 255):</strong> WGOPilot™ and this website include referral and affiliate links for select commercial VPN services and router hardware. If you choose to purchase a subscription or hardware device through one of these links, the project maintainer may receive an affiliate commission at no additional cost to you. <strong>As an Amazon Associate I earn from qualifying purchases.</strong> Provider compatibility, telemetry, and routing features in WGOPilot operate identically regardless of how a subscription or device was obtained.
         </p>

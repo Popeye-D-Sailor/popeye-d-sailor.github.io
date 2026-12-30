@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://popeye-d-sailor.github.io/sitemap.xml

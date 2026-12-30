@@ -1,0 +1,49 @@
+# WGOPilot™
+
+> Local-first router VPN management suite, Avionics Web Cockpit, and 42-column SSH CLI for OpenWrt® (21.02 through 25.12+), built by Popeye-D-Sailor.
+
+WGOPilot™ runs directly on home, travel, and multi-gigabit OpenWrt® routers (ARM, ARM64, MIPS, and x86_64; `fw4` `nftables` and `fw3` `iptables`; `apk` and `opkg`). Written in pure POSIX `/bin/sh`, OpenWrt `ucode` (`rpcd`), and zero-build ES6 JavaScript, it requires zero cloud accounts and collects zero telemetry.
+
+## Release & Compatibility
+
+- **Current Version**: `v1.0.0`
+- **Supported OpenWrt® Versions**: `21.02`, `22.03`, `23.05`, `24.10`, and `25.12+` (including GL.iNet® routers running OpenWrt-based or vanilla OpenWrt firmware)
+- **Protocols**: Outbound **WireGuard®** and **OpenVPN®** (`UDP` / `TCP :443` Stealth), plus Inbound Home VPN Server
+- **Interfaces**: Avionics Web Cockpit (`#/cockpit`, `#/quick-setup`, `#/setup`, `#/settings`, and 12 additional modules), LuCI RPC integration, and 42-column SSH CLI for mobile Termux and headless use
+- **Localization**: 20 languages (built-in English + 19 on-demand packs, including RTL support for Arabic, Persian/Farsi, and Hebrew)
+- **License**: Free for Personal & Non-Commercial Home Use; Commercial License required for commercial, MSP, and fleet deployments
+
+## VPN Provider Onboarding (Zero-`.conf` vs. Hybrid vs. Standard Import)
+
+### Tier 1 — Built-In Automated Providers (Zero `.conf` / `.ovpn` Files Required for 4 Providers)
+
+For **NordVPN®**, **Surfshark®**, **Private Internet Access® (PIA®)**, and **Mullvad®**, users enter their credential once and WGOPilot™ handles key registration, server catalog discovery, and 1-click country/city switching with **zero `.conf` or `.ovpn` files required**:
+
+- **NordVPN®** (`Access Token` or `WireGuard® Private Key`): Automated NordLynx® (WireGuard®) key registration, live country/city/load discovery, specialty groups, and OpenVPN® UDP / TCP `:443` Stealth fallback.
+- **Surfshark®** (`WireGuard® Private Key`): Automated WireGuard® profile provisioning, live city/country relay catalog, MultiHop pair discovery, OpenVPN® support, and Warm Standby failover.
+- **Private Internet Access® (PIA®)** (`Account Login (username & password)`): Automatic session authentication behind the scenes, WireGuard® public key registration against PIA NextGen gateways, OpenVPN® UDP/TCP profiles, live region latency probing, and automated PIA Port Forwarding daemon control.
+- **Mullvad®** (`16-digit Account Number`, WireGuard® only): Automated WireGuard® key registration, live relay catalog discovery, multihop/bridge pairing, and AES-256 Hardware Vault protection.
+- **Proton VPN®** (`Hybrid`): Automated live country, city, and server-load browsing paired with Proton portal `.conf` / `.ovpn` import, Secure Core routing, P2P relay selection, and automated NAT-PMP Port Forwarding.
+
+### Tier 2 — Standard WireGuard® `.conf` & OpenVPN® `.ovpn` Import
+
+WGOPilot™ imports standard `.conf` and `.ovpn` files from any VPN provider or self-hosted server into the AES-256 Hardware Vault with full Cabin Seal kill-switch protection, DNS leak prevention, split-tunneling, and Autopilot health checks—including **IVPN®**, **Windscribe®**, **AirVPN®**, **ExpressVPN® OpenVPN**, and self-hosted WireGuard®/OpenVPN® servers.
+
+- [Request or Upvote a Native Provider](https://github.com/Popeye-D-Sailor/wgopilot/issues/new?template=provider_request.yml)
+- [Provider Integration Roadmap](https://github.com/Popeye-D-Sailor/wgopilot/blob/main/PROVIDERS_ROADMAP.md)
+
+## Core Security & Routing Capabilities
+
+- **Fail-Closed Cabin Seal**: Atomic `fw4` (`nftables`) and `fw3` (`iptables`) kill switch with connection-tracking flush, IPv6 leak policy, and DNS-over-HTTPS (DoH) / private VPN DNS enforcement.
+- **Autonomous Autopilot & Warm Standby**: Continuous health checks with automatic failover to pre-staged Warm Standby servers and 1-click Censorship Shield (`OpenVPN® TCP :443` Stealth).
+- **Policy-Based Split-Tunneling (Table 100)**: Per-device routing (*VPN Tunnel*, *WAN Bypass*, *Strict VPN-Only*, *Scheduled Bedtime Pause*) and domain/application presets.
+- **AES-256 Hardware-Bound Cryptographic Vault**: Encrypts all private keys, provider credentials, and profiles locally at rest in `/etc/wgopilot/vault/` using router hardware entropy, with encrypted Disaster-Recovery Backup Capsules.
+
+## Key Links
+
+- [WGOPilot™ Official Product Showcase](https://popeye-d-sailor.github.io/)
+- [Popeye-D-Sailor GitHub Profile](https://github.com/Popeye-D-Sailor)
+- [Provider Integration Roadmap](https://github.com/Popeye-D-Sailor/wgopilot/blob/main/PROVIDERS_ROADMAP.md)
+- [Request or Upvote a Native Provider](https://github.com/Popeye-D-Sailor/wgopilot/issues/new?template=provider_request.yml)
+- [Support on Ko-fi](https://ko-fi.com/popeyedsailor)
+- [Sponsor on GitHub Sponsors](https://github.com/sponsors/Popeye-D-Sailor)

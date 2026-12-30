@@ -27,15 +27,17 @@ Flight Mode Presets: *Streaming*, *Gaming*, *P2P*, *Privacy*, and *Whole-Home*.
 
 ## Compatible VPN Providers
 
+> **Zero `.conf` or `.ovpn` Files Required:** **NordVPN®**, **Surfshark®**, **Private Internet Access® (PIA®)**, and **Mullvad®** require zero `.conf` or `.ovpn` files—enter your credentials once and switch countries or cities in 1 click. **Proton VPN®** uses a **Hybrid** model (automated live server browsing + portal `.conf`/`.ovpn` import), and any other provider works via standard `.conf`/`.ovpn` import.
+
 ### Tier 1 — Built-In Automated Providers
 
 | Provider | WGOPilot™ Integration | Official Link |
 | :--- | :--- | :--- |
-| **NordVPN®** | Automated token provisioning & key registration for **NordLynx®** (**WireGuard®**), live server load & city discovery, **OpenVPN®** UDP & TCP :443 Stealth fallback | [Visit NordVPN ↗](https://popeye-d-sailor.github.io/go/nordvpn) |
-| **Surfshark®** | Automated WireGuard key & profile provisioning, city/country relay catalog, MultiHop pair discovery, OpenVPN support & Warm Standby failover | [Visit Surfshark ↗](https://popeye-d-sailor.github.io/go/surfshark) |
-| **Private Internet Access® (PIA®)** | Automated token authentication, WireGuard public key registration, OpenVPN profiles & automated Port Forwarding daemon | [Visit PIA ↗](https://popeye-d-sailor.github.io/go/pia) |
-| **Mullvad®** | **WireGuard only** — automated 16-digit account token key fetch, relay catalog discovery, multihop/bridge pairing & AES-256 Hardware Vault `.conf` protection | [Visit Mullvad ↗](https://popeye-d-sailor.github.io/go/mullvad) |
-| **Proton VPN®** | **Hybrid** — automated live country/city/load browsing paired with portal `.conf` / `.ovpn` import, Secure Core, P2P & automated NAT-PMP Port Forwarding | [Visit Proton VPN ↗](https://popeye-d-sailor.github.io/go/protonvpn) |
+| **NordVPN®** | **Access Token** (or **WireGuard® Private Key**) — automated key registration for **NordLynx®** (**WireGuard®**), live server load & city discovery, **OpenVPN®** UDP & TCP :443 Stealth fallback | [Visit NordVPN ↗](https://popeye-d-sailor.github.io/go/nordvpn) |
+| **Surfshark®** | **WireGuard® Private Key** — automated WireGuard® key & profile provisioning, city/country relay catalog, MultiHop pair discovery, OpenVPN® support & Warm Standby failover | [Visit Surfshark ↗](https://popeye-d-sailor.github.io/go/surfshark) |
+| **Private Internet Access® (PIA®)** | **Account Login (username & password)** *(automatic session auth behind the scenes)* — WireGuard® public key registration, OpenVPN® profiles & automated Port Forwarding daemon | [Visit PIA ↗](https://popeye-d-sailor.github.io/go/pia) |
+| **Mullvad®** | **16-digit Account Number** (**WireGuard® only**) — automated key registration, relay catalog discovery, multihop/bridge pairing & AES-256 Hardware Vault protection | [Visit Mullvad ↗](https://popeye-d-sailor.github.io/go/mullvad) |
+| **Proton VPN®** | **Hybrid** — automated live country/city/load browsing + portal `.conf` / `.ovpn` import, Secure Core, P2P & automated NAT-PMP Port Forwarding | [Visit Proton VPN ↗](https://popeye-d-sailor.github.io/go/protonvpn) |
 
 ### Tier 2 — Works With Any Standard WireGuard® `.conf` or OpenVPN® `.ovpn` Provider
 
@@ -44,6 +46,8 @@ WGOPilot imports standard `.conf` and `.ovpn` files from any VPN provider or sel
 - **IVPN®** — Standard WireGuard `.conf` & OpenVPN `.ovpn` import ([Visit IVPN ↗](https://popeye-d-sailor.github.io/go/ivpn))
 - **Windscribe®** — Standard WireGuard `.conf` & OpenVPN `.ovpn` import with custom port choices ([Visit Windscribe ↗](https://popeye-d-sailor.github.io/go/windscribe))
 - **AirVPN®**, **ExpressVPN® OpenVPN**, or your own **self-hosted WireGuard / OpenVPN server**
+
+- [**Request or Upvote a Native Provider ↗**](https://github.com/Popeye-D-Sailor/wgopilot/issues/new?template=provider_request.yml) • [**Provider Integration Roadmap ↗**](https://github.com/Popeye-D-Sailor/wgopilot/blob/main/PROVIDERS_ROADMAP.md)
 
 ---
 
