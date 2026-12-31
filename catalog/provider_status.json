@@ -95,7 +95,7 @@
       "tag": "Anonymous 16-Digit Account • WireGuard® Only",
       "servers": "650+ servers • 40+ countries",
       "pools": "⚡ Fastest Server Auto-Benchmark",
-      "tokenFetch": "🟢 Automated Key Fetch via 16-Digit Account Token OR 44-char Key",
+      "tokenFetch": "🟢 Automated Key Fetch via 16-Digit Account Number OR 44-char Key",
       "supports_tokens": true,
       "supports_pools": false,
       "protocols": ["wireguard"],
