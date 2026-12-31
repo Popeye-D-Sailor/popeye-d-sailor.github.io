@@ -181,13 +181,6 @@ const REDIRECT_CONFIG = [
     category: 'Project Sponsorship'
   },
   {
-    name: 'Liberapay Support',
-    key: 'URL_LIBERAPAY',
-    slugs: ['liberapay'],
-    target: 'https://liberapay.com/',
-    category: 'Project Sponsorship'
-  },
-  {
     name: 'Project Bug Bounty / Fund',
     key: 'URL_BOUNTY',
     slugs: ['bounty', 'bnty'],
@@ -906,7 +899,6 @@ const linksConfLines = [
   'URL_SPONSOR="https://popeye-d-sailor.github.io/go/sponsor"',
   'URL_KOFI="https://popeye-d-sailor.github.io/go/kofi"',
   'URL_GITHUB_SPONSORS="https://popeye-d-sailor.github.io/go/github-sponsors"',
-  'URL_LIBERAPAY="https://popeye-d-sailor.github.io/go/liberapay"',
   'URL_BOUNTY="https://popeye-d-sailor.github.io/go/bounty"',
   // Compatibility fallbacks for rpcd/ucode
   'URL_GLINET="https://popeye-d-sailor.github.io/go/glinet"',
