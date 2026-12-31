@@ -6,11 +6,12 @@ This directory contains the ready-to-publish static files and GitHub Actions aut
 
 | Path in `popeye-d-sailor.github.io` | Consumed By | Purpose | Update Mode |
 | :--- | :--- | :--- | :--- |
-| [`catalog/provider_status.json`](file:///c:/Users/sysmk/OneDrive/Code%20Projects/Command-Center/popeye-d-sailor.github.io/catalog/provider_status.json) | Web Cockpit (`catalogs.js`) & `rpcd` (`syncRemoteCatalogs`) | Per-provider service status (`active` / `advisory` / `unavailable`), supported protocols (`wireguard`, `openvpn`), gate modes, server groups, `notice_message`, `notice_url`, and comparison table metadata | **Manual Approval** (1-click edit on GitHub so transient API blips never trigger false outage banners) |
-| [`catalog/provider_status.conf`](file:///c:/Users/sysmk/OneDrive/Code%20Projects/Command-Center/popeye-d-sailor.github.io/catalog/provider_status.conf) | 42-Column CLI (`helpers/referral_menu.sh`) | Key-value mirror of provider status notices and official announcement URLs for POSIX `/bin/sh` CLI menus | **Manual Approval** |
-| [`catalog/app_catalog.conf`](file:///c:/Users/sysmk/OneDrive/Code%20Projects/Command-Center/popeye-d-sailor.github.io/catalog/app_catalog.conf) | Split-Tunneling (`helpers/domain_bypass.sh` & Web Cockpit) | Streaming, Free TV, Banking, AI, and Gaming CDN domain lists | **Automated Weekly** via GitHub Actions ([`.github/workflows/sync-catalogs.yml`](file:///c:/Users/sysmk/OneDrive/Code%20Projects/Command-Center/popeye-d-sailor.github.io/.github/workflows/sync-catalogs.yml)) |
-| [`go/links.conf`](file:///c:/Users/sysmk/OneDrive/Code%20Projects/Command-Center/popeye-d-sailor.github.io/go/links.conf) | Web Cockpit & CLI Deal Menus (`helpers/referral_menu.sh`) | Short redirect URLs (`<= 41` columns for mobile SSH terminals) for VPN partner deals & recommended hardware | **Manual Approval** |
-| [`scripts/update_catalogs.mjs`](file:///c:/Users/sysmk/OneDrive/Code%20Projects/Command-Center/popeye-d-sailor.github.io/scripts/update_catalogs.mjs) | GitHub Actions Runner | Validates JSON & domain regexes and probes public VPN provider APIs (opening a GitHub Issue alert for you if a provider changes an endpoint) | **Automated Weekly** |
+| [`catalog/provider_status.json`](./provider_status.json) | Web Cockpit (`catalogs.js`) & `rpcd` (`syncRemoteCatalogs`) | Per-provider service status (`active` / `advisory` / `unavailable`), supported protocols (`wireguard`, `openvpn`), gate modes, server groups, `notice_message`, `notice_url`, and comparison table metadata | **Manual Approval** (1-click edit on GitHub so transient API blips never trigger false outage banners) |
+| [`catalog/provider_status.conf`](./provider_status.conf) | 42-Column CLI (`helpers/referral_menu.sh`) | Key-value mirror of provider status notices and official announcement URLs for POSIX `/bin/sh` CLI menus | **Manual Approval** |
+| [`catalog/app_catalog.conf`](./app_catalog.conf) | Split-Tunneling (`helpers/domain_bypass.sh` & Web Cockpit) | Streaming, Free TV, Banking, AI, and Gaming CDN domain lists | **Automated Weekly** via GitHub Actions ([`.github/workflows/sync-catalogs.yml`](../.github/workflows/sync-catalogs.yml)) |
+| [`catalog/advisories.json`](./advisories.json) | Web Cockpit & CLI (`wgopilot --fetch-advisories`) | User-facing release, security, and maintenance advisory feed | **Manual Approval** |
+| [`go/links.conf`](../go/links.conf) | Web Cockpit & CLI Deal Menus (`helpers/referral_menu.sh`) | Short redirect URLs (`<= 41` columns for mobile SSH terminals) for VPN partner deals & recommended hardware | **Manual Approval** |
+| [`scripts/update_catalogs.mjs`](../scripts/update_catalogs.mjs) | GitHub Actions Runner | Validates `provider_status.json` & `app_catalog.conf` and probes public VPN provider APIs (opening a GitHub Issue alert for you if a provider changes an endpoint) | **Automated Weekly** |
 
 ---
 
@@ -18,7 +19,7 @@ This directory contains the ready-to-publish static files and GitHub Actions aut
 
 If a provider ever discontinues a service, retires a protocol (like Mullvad® retiring OpenVPN®), or changes a Server Specialty Group:
 
-1. Open [`catalog/provider_status.json`](file:///c:/Users/sysmk/OneDrive/Code%20Projects/Command-Center/popeye-d-sailor.github.io/catalog/provider_status.json) in your `popeye-d-sailor.github.io` repository on GitHub.
+1. Open [`catalog/provider_status.json`](./provider_status.json) in your `popeye-d-sailor.github.io` repository on GitHub.
 2. Edit the provider entry:
    - **To show an informational service advisory banner + link** (while keeping the provider selectable):
      ```json

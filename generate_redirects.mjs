@@ -1,6 +1,6 @@
-// generate_redirects.mjs - WGOPilot Official GitHub Pages Product Showcase & Redirect Generator
-// Generates the WGOPilot™ Official Product & Provider Showcase homepage (index.html),
-// README.md, static HTML redirects (go/<slug>), and remote manifest (go/links.conf).
+// generate_redirects.mjs - WGOPilot Official GitHub Pages Redirect & /go/ Portal Generator
+// Generates static HTML redirects (go/<slug>), go/index.html, and remote manifest (go/links.conf).
+// Root index.html and README.md are hand-maintained; generate_redirects.mjs only updates go/* and go/links.conf.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,15 +10,15 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const REDIRECT_CONFIG = [
-  // Commercial VPN Providers
+  // Commercial VPN Providers (Tier 1 — Built-In Onboarding Adapters)
   {
     name: 'NordVPN®',
     key: 'URL_NORDVPN',
     slugs: ['nordvpn', 'nord'],
     target: 'https://go.nordvpn.net/aff_c?offer_id=15&aff_id=161117&url_id=902',
     category: 'Commercial VPN Provider',
-    badge: 'NordLynx® (WireGuard®) & OpenVPN®',
-    desc: 'Automated token provisioning and key registration for NordLynx® (built on the WireGuard® protocol), real-time server load and city/country catalog discovery, and OpenVPN® UDP/TCP :443 Stealth fallback profiles.'
+    badge: 'Access Token or 44-char Key • NordLynx® & OpenVPN®',
+    desc: 'Enter your Access Token or 44-char WireGuard® Private Key for automated NordLynx® (WireGuard®) key registration, Regional City Pools (*.wg.nordhold.net) with live server load discovery, and OpenVPN® UDP/TCP :443 Stealth fallback profiles.'
   },
   {
     name: 'Surfshark®',
@@ -26,8 +26,8 @@ const REDIRECT_CONFIG = [
     slugs: ['surfshark', 'surf'],
     target: 'https://get.surfshark.net/aff_c?offer_id=2065&aff_id=51506',
     category: 'Commercial VPN Provider',
-    badge: 'WireGuard®, MultiHop & OpenVPN®',
-    desc: 'Automated key management and profile provisioning for the WireGuard® protocol, global city/country relay catalog, MultiHop pair discovery, and seamless Warm Standby failover integration.'
+    badge: '44-char Key • Regional Cluster Pools & MultiHop',
+    desc: 'Uses your 44-char WireGuard® Private Key (from the Surfshark web portal) plus OpenVPN® service credentials—supporting Regional Cluster Pools (*.prod.surfshark.com), MultiHop pairing, and Warm Standby failover integration.'
   },
   {
     name: 'Proton VPN®',
@@ -35,8 +35,8 @@ const REDIRECT_CONFIG = [
     slugs: ['protonvpn', 'proton', 'prtn'],
     target: 'https://protonvpn.com/',
     category: 'Commercial VPN Provider',
-    badge: 'WireGuard®, Secure Core & NAT-PMP',
-    desc: 'Native profile management for the WireGuard® and OpenVPN® protocols, Secure Core routing, P2P relay optimization, and automated NAT-PMP Port Forwarding integration.'
+    badge: 'Hybrid • WireGuard®, OpenVPN® & NAT-PMP',
+    desc: 'Hybrid model combining automated live server browsing and NAT-PMP Port Forwarding: WireGuard® uses portal .conf profiles (or 44-char WireGuard® Private Key), while OpenVPN® uses Hardware Vault service credentials + .ovpn profiles alongside Secure Core and P2P relay selection.'
   },
   {
     name: 'Private Internet Access® (PIA®)',
@@ -44,8 +44,8 @@ const REDIRECT_CONFIG = [
     slugs: ['pia'],
     target: 'https://www.privateinternetaccess.com/',
     category: 'Commercial VPN Provider',
-    badge: 'WireGuard® API & Port Forwarding',
-    desc: 'Automated token authentication, WireGuard® public key registration against PIA® NextGen gateways, live region latency probing, and built-in PIA® Port Forwarding daemon lifecycle control.'
+    badge: 'Account Login • WireGuard® & :19999 Port Forwarding',
+    desc: 'Uses your PIA® Account Login (username:password) with automated session auth, WireGuard® public key registration against PIA® NextGen gateways, OpenVPN® UDP/TCP profiles, live region latency probing, and automated :19999 Port Forwarding.'
   },
   {
     name: 'Mullvad®',
@@ -53,26 +53,26 @@ const REDIRECT_CONFIG = [
     slugs: ['mullvad', 'mull'],
     target: 'https://mullvad.net/',
     category: 'Commercial VPN Provider',
-    badge: 'WireGuard® Relays & Multihop',
-    desc: 'Native relay catalog discovery, multihop/bridge entry-exit pairing, and AES-256 Hardware Vault key protection for `.conf` and `.ovpn` router profiles.'
+    badge: 'WireGuard® Only • 16-Digit Account or 44-char Key',
+    desc: 'WireGuard® only (Mullvad® retired OpenVPN®) — enter your 16-digit Account Number or 44-char WireGuard® Private Key with zero .conf files required for automated key registration, native relay catalog discovery, multihop/bridge pairing, and AES-256 Hardware Vault protection.'
   },
   {
     name: 'IVPN®',
     key: 'URL_IVPN',
     slugs: ['ivpn'],
     target: 'https://www.ivpn.net/',
-    category: 'Commercial VPN Provider',
-    badge: 'WireGuard® & Multi-Hop',
-    desc: 'Standard WireGuard® `.conf` and OpenVPN® `.ovpn` Hardware Vault import, DNS leak protection, and automated Autopilot health monitoring.'
+    category: 'Tier 2 — Standard .conf / .ovpn Compatible',
+    badge: 'Tier 2 • Standard .conf / .ovpn Import',
+    desc: 'Standard WireGuard® .conf and OpenVPN® .ovpn Hardware Vault import (Tier 2 — no native API adapter), Multi-Hop endpoints, DNS leak protection, and automated Autopilot health monitoring.'
   },
   {
     name: 'Windscribe®',
     key: 'URL_WINDSCRIBE',
     slugs: ['windscribe', 'wind'],
     target: 'https://windscribe.com/',
-    category: 'Commercial VPN Provider',
-    badge: 'WireGuard® & OpenVPN® Profiles',
-    desc: 'Full compatibility with Windscribe® router WireGuard® and OpenVPN® configurations, custom port selection, and per-device split-tunneling.'
+    category: 'Tier 2 — Standard .conf / .ovpn Compatible',
+    badge: 'Tier 2 • Standard .conf / .ovpn Import',
+    desc: 'Standard router WireGuard® .conf and OpenVPN® .ovpn Hardware Vault import (Tier 2 — no native API adapter), custom port selection, and per-device split-tunneling.'
   },
 
   // Recommended OpenWrt Hardware (Amazon Associates StoreID: wgopilot-20)
@@ -276,6 +276,7 @@ function generateRedirectHtml(name, targetUrl) {
 
 function generateIndexHtml() {
   const vpnProviders = REDIRECT_CONFIG.filter(c => c.category === 'Commercial VPN Provider');
+  const tier2Providers = REDIRECT_CONFIG.filter(c => c.category === 'Tier 2 — Standard .conf / .ovpn Compatible');
   const hwItems = REDIRECT_CONFIG.filter(c => c.category === 'Recommended Router Hardware');
 
   const vpnCardsHtml = vpnProviders.map(item => {
@@ -285,6 +286,20 @@ function generateIndexHtml() {
           <div>
             <h3 class="card-title">${item.name}</h3>
             <span class="pill">${item.badge || 'WireGuard® & OpenVPN®'}</span>
+          </div>
+          <a class="cta-btn" href="/go/${slug}" target="_blank" rel="noopener">Visit Official Site ↗</a>
+        </div>
+        <p class="card-desc">${item.desc || ''}</p>
+      </div>`;
+  }).join('\n');
+
+  const tier2CardsHtml = tier2Providers.map(item => {
+    const slug = item.slugs[0];
+    return `      <div class="card">
+        <div class="card-top">
+          <div>
+            <h3 class="card-title">${item.name}</h3>
+            <span class="pill">${item.badge || 'Tier 2 • Standard .conf / .ovpn Import'}</span>
           </div>
           <a class="cta-btn" href="/go/${slug}" target="_blank" rel="noopener">Visit Official Site ↗</a>
         </div>
@@ -663,7 +678,7 @@ function generateIndexHtml() {
         <span class="arch-badge">WireGuard® &amp; OpenVPN® Dual-Engine</span>
         <span class="arch-badge">AES-256 Hardware-Bound Vault</span>
         <span class="arch-badge">100% Local • Zero Telemetry</span>
-        <span class="arch-badge">19 Languages</span>
+        <span class="arch-badge">20 Languages (3 RTL: Arabic, Persian/Farsi &amp; Hebrew)</span>
       </div>
       <div class="hero-actions">
         <a class="btn-primary" href="#screenshots">Explore Live Web Cockpit Screenshots</a>
@@ -694,7 +709,7 @@ function generateIndexHtml() {
           </a>
           <div class="shot-caption">
             <h3>2. Main Flight Deck &amp; 4-Card Avionics HUD (<code>#/cockpit</code>)</h3>
-            <p>At-a-glance status bar displaying live tunnel protocol (Outbound <strong>WireGuard®</strong> / <strong>OpenVPN®</strong> &amp; Inbound Home VPN Server), active city/country gateway, Cabin Seal (Kill Switch) state, Autopilot watchdog status, and 1-click Flight Mode Presets (<em>Standard</em>, <em>Gaming</em>, <em>Streaming</em>, <em>Max Privacy</em>).</p>
+            <p>At-a-glance status bar displaying live tunnel protocol (Outbound <strong>WireGuard®</strong> / <strong>OpenVPN®</strong> &amp; Inbound Home VPN Server), active city/country gateway, Cabin Seal (Kill Switch) state, Autopilot watchdog status, and 1-click Flight Mode Presets (<em>Streaming</em>, <em>Gaming</em>, <em>P2P</em>, <em>Privacy</em>, and <em>Whole-Home</em>).</p>
           </div>
         </div>
 
@@ -747,8 +762,8 @@ function generateIndexHtml() {
           <p>Every capability in the Web Cockpit is also available over SSH inside a strict 42-column terminal interface designed for narrow smartphone SSH screens and headless administration.</p>
         </div>
         <div class="feature-box">
-          <h3>🌍 19-Language Native Localization</h3>
-          <p>Complete UI, interactive help cards, and documentation localization across 19 languages, including full RTL layout support for Arabic, Persian, Hebrew, and Urdu.</p>
+          <h3>🌍 20-Language Localization (3 RTL Scripts)</h3>
+          <p>Built-in English plus 19 on-demand language packs (20 languages total) across the Web Cockpit, interactive CLI help, and documentation—with full RTL layout support for Arabic, Persian/Farsi, and Hebrew.</p>
         </div>
       </div>
     </section>
@@ -760,6 +775,12 @@ function generateIndexHtml() {
       </div>
       <div class="card-grid">
 ${vpnCardsHtml}
+      </div>
+      <div class="section-head" style="margin-top: 28px; margin-bottom: 14px;">
+        <p><strong>Tier 2 — Standard <code>.conf</code> / <code>.ovpn</code> Compatible Providers</strong></p>
+      </div>
+      <div class="card-grid">
+${tier2CardsHtml}
       </div>
     </section>
 
@@ -783,7 +804,7 @@ ${hwCardsHtml}
           <strong>FTC Affiliate &amp; Amazon Associates Disclosure (16 CFR Part 255):</strong> WGOPilot™ and this website include referral and affiliate links for select commercial VPN services and router hardware. If you choose to purchase a subscription or hardware device through one of these links, the project maintainer may receive an affiliate commission at no additional cost to you. <strong>As an Amazon Associate I earn from qualifying purchases.</strong> Provider compatibility, telemetry, and routing features in WGOPilot™ operate identically regardless of how a subscription or device was obtained.
         </p>
         <p style="margin: 0;">
-          <strong>Copyright, Dual License &amp; Third-Party Trademark Notice:</strong> Copyright &copy; 2026 Popeye-D-Sailor (Dual License: Free for Personal &amp; Non-Commercial Home Use; Commercial License Required for Commercial, MSP &amp; Fleet Use). &ldquo;WGOPilot&trade;&rdquo; and the WGOPilot Winged Shield Crest are trademarks of Popeye-D-Sailor. &ldquo;WireGuard&reg;&rdquo; is a registered trademark of Jason A. Donenfeld. &ldquo;OpenVPN&reg;&rdquo; is a registered trademark of OpenVPN Inc. &ldquo;OpenWrt&reg;&rdquo; is a registered trademark of Software in the Public Interest, Inc. (SPI). &ldquo;GL.iNet&reg;&rdquo; is a registered trademark of GL Technologies. &ldquo;Linksys&reg;&rdquo; is a registered trademark of Linksys Holdings, Inc. Commercial VPN and DNS provider names (including NordVPN&reg;, NordLynx&reg;, Surfshark&reg;, Proton VPN&reg;, Private Internet Access&reg; / PIA&reg;, Mullvad&reg;, IVPN&reg;, Windscribe&reg;, Cloudflare&reg;, and Quad9&reg;) are trademarks&trade; or registered&reg; trademarks of their respective owners and are referenced solely under nominative fair use to indicate user-configured compatibility without implying corporate endorsement or affiliation.
+          <strong>Copyright, Dual License &amp; Third-Party Trademark Notice:</strong> Copyright &copy; 2026 Popeye-D-Sailor (Dual License: Free for Personal &amp; Non-Commercial Home Use; Commercial License Required for Commercial, MSP &amp; Fleet Use). &ldquo;WGOPilot&trade;&rdquo; and the WGOPilot Winged Shield Crest are trademarks of Popeye-D-Sailor. &ldquo;WireGuard&reg;&rdquo; is a registered trademark of Jason A. Donenfeld. &ldquo;OpenVPN&reg;&rdquo; is a registered trademark of OpenVPN Inc. &ldquo;OpenWrt&reg;&rdquo; is a registered trademark of Software in the Public Interest, Inc. (SPI). &ldquo;GL.iNet&reg;&rdquo; is a registered trademark of GL Technologies. &ldquo;Linksys&reg;&rdquo; is a registered trademark of Linksys Holdings, Inc. Commercial VPN and DNS provider names (including NordVPN&reg;, NordLynx&reg;, Surfshark&reg;, Proton VPN&reg;, Private Internet Access&reg; / PIA&reg;, Mullvad&reg;, IVPN&reg;, Windscribe&reg;, AirVPN&reg;, ExpressVPN&reg;, Cloudflare&reg;, and Quad9&reg;) are trademarks&trade; or registered&reg; trademarks of their respective owners and are referenced solely under nominative fair use to indicate user-configured compatibility without implying corporate endorsement or affiliation.
         </p>
         <p style="margin: 8px 0 0 0; font-size: 0.72rem; color: #475569;">Impact-Site-Verification: 437bf73f-11ae-4bf5-b92b-ae7a3d50a557</p>
       </div>
@@ -912,8 +933,8 @@ for (const item of REDIRECT_CONFIG) {
 console.log(`Created redirect HTML for ${totalRedirects} slug aliases.`);
 
 // 3. Index & 404 pages
+// Root index.html and README.md are hand-maintained; generate_redirects.mjs only updates go/* and go/links.conf
 const indexHtml = generateIndexHtml();
-fs.writeFileSync(path.join(__dirname, 'index.html'), indexHtml, 'utf8');
 fs.writeFileSync(path.join(goDir, 'index.html'), indexHtml, 'utf8');
 
 const notFoundHtml = generate404Html();
@@ -922,50 +943,4 @@ fs.writeFileSync(path.join(__dirname, '404.html'), notFoundHtml, 'utf8');
 // 4. .nojekyll
 fs.writeFileSync(path.join(__dirname, '.nojekyll'), '', 'utf8');
 
-// 5. README.md
-const readmeContent = `# ✈️ WGOPilot™ — Official Product Showcase, Provider Integration & Hardware Website
-
-Official public website and remote partner manifest repository for [**WGOPilot™ — Flight Control for WireGuard® & OpenVPN® on OpenWrt®**](https://popeye-d-sailor.github.io/), created and maintained by [**Popeye-D-Sailor**](https://github.com/Popeye-D-Sailor).
-
-- 🌐 **Live Product Website**: [https://popeye-d-sailor.github.io/](https://popeye-d-sailor.github.io/)
-- 👤 **Developer Profile**: [https://github.com/Popeye-D-Sailor](https://github.com/Popeye-D-Sailor)
-
----
-
-## 🖥️ Live Web Cockpit & 3-Step Provider Setup Wizard Preview
-
-### 1. Guided 3-Step Provider, Key & First-Flight Setup Wizard (\`#/setup\`)
-![WGOPilot 3-Step Provider Setup Wizard](assets/screenshots/provider-setup-wizard.png)
-
-### 2. Main Flight Deck & 4-Card Avionics HUD (\`#/cockpit\`)
-![WGOPilot Main Flight Deck](assets/screenshots/cockpit-flight-deck.png)
-
-### 3. Flight Wizards Hub & 9 1-Click Task Assistants (\`#/quick-setup\`)
-![WGOPilot Flight Wizards Hub](assets/screenshots/flight-wizards-hub.png)
-
-### 4. 5-Section Avionics Settings & Input Border Key (\`#/settings\`)
-![WGOPilot Avionics Settings](assets/screenshots/settings-avionics.png)
-
----
-
-## 🌐 Commercial VPN Provider Compatibility
-
-| Provider | Native WGOPilot™ Integration | Official Link |
-| :--- | :--- | :--- |
-| **NordVPN®** | Automated token provisioning & key registration for **NordLynx®** (**WireGuard®**), real-time server load & city discovery, **OpenVPN®** UDP/TCP :443 profiles | [Visit NordVPN® ↗](https://popeye-d-sailor.github.io/go/nordvpn) |
-| **Surfshark®** | Automated **WireGuard®** key & profile provisioning, city/country relay catalog, MultiHop & Warm Standby failover | [Visit Surfshark® ↗](https://popeye-d-sailor.github.io/go/surfshark) |
-| **Proton VPN®** | Native **WireGuard®** & **OpenVPN®** profile management, Secure Core, P2P & NAT-PMP Port Forwarding | [Visit Proton VPN® ↗](https://popeye-d-sailor.github.io/go/protonvpn) |
-| **Private Internet Access® (PIA®)** | Automated token authentication, **WireGuard®** public key registration & automated PIA® Port Forwarding daemon | [Visit PIA® ↗](https://popeye-d-sailor.github.io/go/pia) |
-| **Mullvad®** | Native relay catalog discovery, multihop/bridge pairing & AES-256 Hardware Vault key management | [Visit Mullvad® ↗](https://popeye-d-sailor.github.io/go/mullvad) |
-
----
-
-## ⚖️ FTC Affiliate Disclosure & Trademark Notice
-
-- **FTC & Amazon Associates Disclosure (16 CFR Part 255)**: WGOPilot™ and \`https://popeye-d-sailor.github.io\` contain referral and affiliate links for select VPN services and router hardware. If you purchase a subscription or device through one of these links, the project maintainer may receive an affiliate commission at no additional cost to you. **As an Amazon Associate I earn from qualifying purchases.**
-- **Copyright & Trademarks**: Copyright © 2026 Popeye-D-Sailor. "WGOPilot™" is a trademark of Popeye-D-Sailor. "WireGuard®" is a registered trademark of Jason A. Donenfeld. "OpenVPN®" is a registered trademark of OpenVPN Inc. "OpenWrt®" is a registered trademark of Software in the Public Interest, Inc. (SPI). All third-party product and company names are trademarks™ or registered® trademarks of their respective holders.
-`;
-
-fs.writeFileSync(path.join(__dirname, 'README.md'), readmeContent, 'utf8');
-
-console.log('All files generated successfully.');
+console.log('All go/* redirects, go/index.html, go/links.conf, and 404.html generated successfully.');

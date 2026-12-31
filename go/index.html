@@ -355,7 +355,7 @@
         <span class="arch-badge">WireGuard® &amp; OpenVPN® Dual-Engine</span>
         <span class="arch-badge">AES-256 Hardware-Bound Vault</span>
         <span class="arch-badge">100% Local • Zero Telemetry</span>
-        <span class="arch-badge">19 Languages</span>
+        <span class="arch-badge">20 Languages (3 RTL: Arabic, Persian/Farsi &amp; Hebrew)</span>
       </div>
       <div class="hero-actions">
         <a class="btn-primary" href="#screenshots">Explore Live Web Cockpit Screenshots</a>
@@ -386,7 +386,7 @@
           </a>
           <div class="shot-caption">
             <h3>2. Main Flight Deck &amp; 4-Card Avionics HUD (<code>#/cockpit</code>)</h3>
-            <p>At-a-glance status bar displaying live tunnel protocol (Outbound <strong>WireGuard®</strong> / <strong>OpenVPN®</strong> &amp; Inbound Home VPN Server), active city/country gateway, Cabin Seal (Kill Switch) state, Autopilot watchdog status, and 1-click Flight Mode Presets (<em>Standard</em>, <em>Gaming</em>, <em>Streaming</em>, <em>Max Privacy</em>).</p>
+            <p>At-a-glance status bar displaying live tunnel protocol (Outbound <strong>WireGuard®</strong> / <strong>OpenVPN®</strong> &amp; Inbound Home VPN Server), active city/country gateway, Cabin Seal (Kill Switch) state, Autopilot watchdog status, and 1-click Flight Mode Presets (<em>Streaming</em>, <em>Gaming</em>, <em>P2P</em>, <em>Privacy</em>, and <em>Whole-Home</em>).</p>
           </div>
         </div>
 
@@ -439,8 +439,8 @@
           <p>Every capability in the Web Cockpit is also available over SSH inside a strict 42-column terminal interface designed for narrow smartphone SSH screens and headless administration.</p>
         </div>
         <div class="feature-box">
-          <h3>🌍 19-Language Native Localization</h3>
-          <p>Complete UI, interactive help cards, and documentation localization across 19 languages, including full RTL layout support for Arabic, Persian, Hebrew, and Urdu.</p>
+          <h3>🌍 20-Language Localization (3 RTL Scripts)</h3>
+          <p>Built-in English plus 19 on-demand language packs (20 languages total) across the Web Cockpit, interactive CLI help, and documentation—with full RTL layout support for Arabic, Persian/Farsi, and Hebrew.</p>
         </div>
       </div>
     </section>
@@ -455,71 +455,76 @@
         <div class="card-top">
           <div>
             <h3 class="card-title">NordVPN®</h3>
-            <span class="pill">NordLynx® (WireGuard®) & OpenVPN®</span>
+            <span class="pill">Access Token or 44-char Key • NordLynx® & OpenVPN®</span>
           </div>
           <a class="cta-btn" href="/go/nordvpn" target="_blank" rel="noopener">Visit Official Site ↗</a>
         </div>
-        <p class="card-desc">Automated token provisioning and key registration for NordLynx® (built on the WireGuard® protocol), real-time server load and city/country catalog discovery, and OpenVPN® UDP/TCP :443 Stealth fallback profiles.</p>
+        <p class="card-desc">Enter your Access Token or 44-char WireGuard® Private Key for automated NordLynx® (WireGuard®) key registration, Regional City Pools (*.wg.nordhold.net) with live server load discovery, and OpenVPN® UDP/TCP :443 Stealth fallback profiles.</p>
       </div>
       <div class="card">
         <div class="card-top">
           <div>
             <h3 class="card-title">Surfshark®</h3>
-            <span class="pill">WireGuard®, MultiHop & OpenVPN®</span>
+            <span class="pill">44-char Key • Regional Cluster Pools & MultiHop</span>
           </div>
           <a class="cta-btn" href="/go/surfshark" target="_blank" rel="noopener">Visit Official Site ↗</a>
         </div>
-        <p class="card-desc">Automated key management and profile provisioning for the WireGuard® protocol, global city/country relay catalog, MultiHop pair discovery, and seamless Warm Standby failover integration.</p>
+        <p class="card-desc">Uses your 44-char WireGuard® Private Key (from the Surfshark web portal) plus OpenVPN® service credentials—supporting Regional Cluster Pools (*.prod.surfshark.com), MultiHop pairing, and Warm Standby failover integration.</p>
       </div>
       <div class="card">
         <div class="card-top">
           <div>
             <h3 class="card-title">Proton VPN®</h3>
-            <span class="pill">WireGuard®, Secure Core & NAT-PMP</span>
+            <span class="pill">Hybrid • WireGuard®, OpenVPN® & NAT-PMP</span>
           </div>
           <a class="cta-btn" href="/go/protonvpn" target="_blank" rel="noopener">Visit Official Site ↗</a>
         </div>
-        <p class="card-desc">Native profile management for the WireGuard® and OpenVPN® protocols, Secure Core routing, P2P relay optimization, and automated NAT-PMP Port Forwarding integration.</p>
+        <p class="card-desc">Hybrid model combining automated live server browsing and NAT-PMP Port Forwarding: WireGuard® uses portal .conf profiles (or 44-char WireGuard® Private Key), while OpenVPN® uses Hardware Vault service credentials + .ovpn profiles alongside Secure Core and P2P relay selection.</p>
       </div>
       <div class="card">
         <div class="card-top">
           <div>
             <h3 class="card-title">Private Internet Access® (PIA®)</h3>
-            <span class="pill">WireGuard® API & Port Forwarding</span>
+            <span class="pill">Account Login • WireGuard® & :19999 Port Forwarding</span>
           </div>
           <a class="cta-btn" href="/go/pia" target="_blank" rel="noopener">Visit Official Site ↗</a>
         </div>
-        <p class="card-desc">Automated token authentication, WireGuard® public key registration against PIA® NextGen gateways, live region latency probing, and built-in PIA® Port Forwarding daemon lifecycle control.</p>
+        <p class="card-desc">Uses your PIA® Account Login (username:password) with automated session auth, WireGuard® public key registration against PIA® NextGen gateways, OpenVPN® UDP/TCP profiles, live region latency probing, and automated :19999 Port Forwarding.</p>
       </div>
       <div class="card">
         <div class="card-top">
           <div>
             <h3 class="card-title">Mullvad®</h3>
-            <span class="pill">WireGuard® Relays & Multihop</span>
+            <span class="pill">WireGuard® Only • 16-Digit Account or 44-char Key</span>
           </div>
           <a class="cta-btn" href="/go/mullvad" target="_blank" rel="noopener">Visit Official Site ↗</a>
         </div>
-        <p class="card-desc">Native relay catalog discovery, multihop/bridge entry-exit pairing, and AES-256 Hardware Vault key protection for `.conf` and `.ovpn` router profiles.</p>
+        <p class="card-desc">WireGuard® only (Mullvad® retired OpenVPN®) — enter your 16-digit Account Number or 44-char WireGuard® Private Key with zero .conf files required for automated key registration, native relay catalog discovery, multihop/bridge pairing, and AES-256 Hardware Vault protection.</p>
       </div>
+      </div>
+      <div class="section-head" style="margin-top: 28px; margin-bottom: 14px;">
+        <p><strong>Tier 2 — Standard <code>.conf</code> / <code>.ovpn</code> Compatible Providers</strong></p>
+      </div>
+      <div class="card-grid">
       <div class="card">
         <div class="card-top">
           <div>
             <h3 class="card-title">IVPN®</h3>
-            <span class="pill">WireGuard® & Multi-Hop</span>
+            <span class="pill">Tier 2 • Standard .conf / .ovpn Import</span>
           </div>
           <a class="cta-btn" href="/go/ivpn" target="_blank" rel="noopener">Visit Official Site ↗</a>
         </div>
-        <p class="card-desc">Standard WireGuard® `.conf` and OpenVPN® `.ovpn` Hardware Vault import, DNS leak protection, and automated Autopilot health monitoring.</p>
+        <p class="card-desc">Standard WireGuard® .conf and OpenVPN® .ovpn Hardware Vault import (Tier 2 — no native API adapter), Multi-Hop endpoints, DNS leak protection, and automated Autopilot health monitoring.</p>
       </div>
       <div class="card">
         <div class="card-top">
           <div>
             <h3 class="card-title">Windscribe®</h3>
-            <span class="pill">WireGuard® & OpenVPN® Profiles</span>
+            <span class="pill">Tier 2 • Standard .conf / .ovpn Import</span>
           </div>
           <a class="cta-btn" href="/go/windscribe" target="_blank" rel="noopener">Visit Official Site ↗</a>
         </div>
-        <p class="card-desc">Full compatibility with Windscribe® router WireGuard® and OpenVPN® configurations, custom port selection, and per-device split-tunneling.</p>
+        <p class="card-desc">Standard router WireGuard® .conf and OpenVPN® .ovpn Hardware Vault import (Tier 2 — no native API adapter), custom port selection, and per-device split-tunneling.</p>
       </div>
       </div>
     </section>
@@ -633,7 +638,7 @@
           <strong>FTC Affiliate &amp; Amazon Associates Disclosure (16 CFR Part 255):</strong> WGOPilot™ and this website include referral and affiliate links for select commercial VPN services and router hardware. If you choose to purchase a subscription or hardware device through one of these links, the project maintainer may receive an affiliate commission at no additional cost to you. <strong>As an Amazon Associate I earn from qualifying purchases.</strong> Provider compatibility, telemetry, and routing features in WGOPilot™ operate identically regardless of how a subscription or device was obtained.
         </p>
         <p style="margin: 0;">
-          <strong>Copyright, Dual License &amp; Third-Party Trademark Notice:</strong> Copyright &copy; 2026 Popeye-D-Sailor (Dual License: Free for Personal &amp; Non-Commercial Home Use; Commercial License Required for Commercial, MSP &amp; Fleet Use). &ldquo;WGOPilot&trade;&rdquo; and the WGOPilot Winged Shield Crest are trademarks of Popeye-D-Sailor. &ldquo;WireGuard&reg;&rdquo; is a registered trademark of Jason A. Donenfeld. &ldquo;OpenVPN&reg;&rdquo; is a registered trademark of OpenVPN Inc. &ldquo;OpenWrt&reg;&rdquo; is a registered trademark of Software in the Public Interest, Inc. (SPI). &ldquo;GL.iNet&reg;&rdquo; is a registered trademark of GL Technologies. &ldquo;Linksys&reg;&rdquo; is a registered trademark of Linksys Holdings, Inc. Commercial VPN and DNS provider names (including NordVPN&reg;, NordLynx&reg;, Surfshark&reg;, Proton VPN&reg;, Private Internet Access&reg; / PIA&reg;, Mullvad&reg;, IVPN&reg;, Windscribe&reg;, Cloudflare&reg;, and Quad9&reg;) are trademarks&trade; or registered&reg; trademarks of their respective owners and are referenced solely under nominative fair use to indicate user-configured compatibility without implying corporate endorsement or affiliation.
+          <strong>Copyright, Dual License &amp; Third-Party Trademark Notice:</strong> Copyright &copy; 2026 Popeye-D-Sailor (Dual License: Free for Personal &amp; Non-Commercial Home Use; Commercial License Required for Commercial, MSP &amp; Fleet Use). &ldquo;WGOPilot&trade;&rdquo; and the WGOPilot Winged Shield Crest are trademarks of Popeye-D-Sailor. &ldquo;WireGuard&reg;&rdquo; is a registered trademark of Jason A. Donenfeld. &ldquo;OpenVPN&reg;&rdquo; is a registered trademark of OpenVPN Inc. &ldquo;OpenWrt&reg;&rdquo; is a registered trademark of Software in the Public Interest, Inc. (SPI). &ldquo;GL.iNet&reg;&rdquo; is a registered trademark of GL Technologies. &ldquo;Linksys&reg;&rdquo; is a registered trademark of Linksys Holdings, Inc. Commercial VPN and DNS provider names (including NordVPN&reg;, NordLynx&reg;, Surfshark&reg;, Proton VPN&reg;, Private Internet Access&reg; / PIA&reg;, Mullvad&reg;, IVPN&reg;, Windscribe&reg;, AirVPN&reg;, ExpressVPN&reg;, Cloudflare&reg;, and Quad9&reg;) are trademarks&trade; or registered&reg; trademarks of their respective owners and are referenced solely under nominative fair use to indicate user-configured compatibility without implying corporate endorsement or affiliation.
         </p>
         <p style="margin: 8px 0 0 0; font-size: 0.72rem; color: #475569;">Impact-Site-Verification: 437bf73f-11ae-4bf5-b92b-ae7a3d50a557</p>
       </div>

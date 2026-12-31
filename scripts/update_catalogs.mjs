@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // ==============================================================================
-// WGOPilot™ — popeye-d-sailor.github.io Automated Catalog Maintainer
-// 1. Validates catalog/provider_status.json & catalog/provider_status.conf syntax
-// 2. Updates catalog/app_catalog.conf from curated upstream CDN domain lists
+// WGOPilot™ — popeye-d-sailor.github.io Automated Catalog Validator & API Probe
+// 1. Validates catalog/provider_status.json schema & notice URLs
+// 2. Validates catalog/app_catalog.conf keys & domain regexes
 // 3. Probes public VPN provider APIs and alerts (never auto-disables!) if an
-//    endpoint returns an unexpected schema or HTTP error.
+//    endpoint returns an unexpected HTTP error or network failure.
 // ==============================================================================
 
 import fs from 'fs';
