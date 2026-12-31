@@ -4,6 +4,7 @@ Official public website and remote partner manifest repository for [**WGOPilotâ„
 
 - **Live Product Website**: [https://popeye-d-sailor.github.io/](https://popeye-d-sailor.github.io/)
 - **Developer Profile**: [https://github.com/Popeye-D-Sailor](https://github.com/Popeye-D-Sailor)
+- **Service & Security Advisories Feed**: [https://popeye-d-sailor.github.io/catalog/advisories.json](https://popeye-d-sailor.github.io/catalog/advisories.json)
 
 ---
 
