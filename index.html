@@ -458,11 +458,12 @@
         <span>WGOPilot™</span>
       </a>
       <div class="nav-links">
+        <a href="#install">Install v1.0.0</a>
         <a href="#screenshots">Web Cockpit &amp; Setup Wizard</a>
         <a href="#architecture">Core Architecture</a>
         <a href="#providers">Compatible VPN Providers</a>
         <a href="#hardware">Recommended OpenWrt® Hardware</a>
-        <a href="https://github.com/Popeye-D-Sailor" target="_blank" rel="noopener">GitHub Profile ↗</a>
+        <a href="https://github.com/Popeye-D-Sailor/wgopilot" target="_blank" rel="noopener">GitHub Repo ↗</a>
       </div>
     </div>
   </nav>
@@ -483,9 +484,30 @@
         <span class="arch-badge">20 Languages</span>
       </div>
       <div class="hero-actions">
-        <a class="btn-primary" href="#screenshots">Explore Live Web Cockpit Screenshots</a>
-        <a class="btn-secondary" href="#providers">Compatible VPN Providers &amp; Integration</a>
-        <a class="btn-secondary" href="https://github.com/Popeye-D-Sailor" target="_blank" rel="noopener">Popeye-D-Sailor on GitHub ↗</a>
+        <a class="btn-primary" href="#install">Install WGOPilot™ v1.0.0</a>
+        <a class="btn-secondary" href="https://github.com/Popeye-D-Sailor/wgopilot" target="_blank" rel="noopener">View on GitHub ↗</a>
+        <a class="btn-secondary" href="https://github.com/Popeye-D-Sailor/wgopilot/releases/tag/v1.0.0" target="_blank" rel="noopener">Release v1.0.0 &amp; SHA256SUMS ↗</a>
+        <a class="btn-secondary" href="#screenshots">Screenshots</a>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="section-head">
+        <h2>Install WGOPilot™ v1.0.0 on OpenWrt®</h2>
+        <p>Requires OpenWrt® <code>21.02</code>–<code>25.12+</code> with ~3 MB free <code>/overlay</code> flash (~2.31 MB compressed core footprint). Zero Python or Node.js required.</p>
+      </div>
+      <div class="provider-card" style="padding: 24px 28px; margin-bottom: 12px;">
+        <p style="margin: 0 0 10px; color: #e2e8f0; font-weight: 600;">Recommended — Download, inspect, then run via SSH on your router:</p>
+        <pre style="background: #060912; border: 1px solid rgba(148,163,184,0.22); border-radius: 8px; padding: 14px 16px; overflow-x: auto; color: #7dd3fc; font-size: 0.88rem; line-height: 1.55; margin: 0 0 16px;"><code>uclient-fetch -qO /tmp/bootstrap.sh https://raw.githubusercontent.com/Popeye-D-Sailor/wgopilot/main/bootstrap.sh
+less /tmp/bootstrap.sh
+sh /tmp/bootstrap.sh</code></pre>
+        <p style="margin: 0 0 10px; color: #e2e8f0; font-weight: 600;">Or 1-line direct bootstrap:</p>
+        <pre style="background: #060912; border: 1px solid rgba(148,163,184,0.22); border-radius: 8px; padding: 14px 16px; overflow-x: auto; color: #7dd3fc; font-size: 0.88rem; line-height: 1.55; margin: 0 0 18px;"><code>sh -c "$(uclient-fetch -qO- https://raw.githubusercontent.com/Popeye-D-Sailor/wgopilot/main/bootstrap.sh)"</code></pre>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a class="cta-btn" href="https://github.com/Popeye-D-Sailor/wgopilot" target="_blank" rel="noopener">GitHub Repository &amp; Docs ↗</a>
+          <a class="cta-btn" href="https://github.com/Popeye-D-Sailor/wgopilot/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0 Tarball &amp; SHA256SUMS.txt ↗</a>
+          <a class="cta-btn" href="https://github.com/Popeye-D-Sailor/wgopilot/blob/main/ROADMAP.md" target="_blank" rel="noopener">Public Roadmap ↗</a>
+        </div>
       </div>
     </section>
 
